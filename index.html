@@ -469,11 +469,12 @@
   <!-- WEATHER TAB -->
   <section id="panel-weather" class="panel active">
     <div class="pills">
-      <button type="button" class="pill active" data-loc="gusan" onclick="setLoc('gusan')">마산 구산면</button>
+      <button type="button" class="pill" data-loc="gps" onclick="useMyLocation()">📍 내 위치</button>
+      <button type="button" class="pill active" data-loc="gimhae" onclick="setLoc('gimhae')">김해</button>
+      <button type="button" class="pill" data-loc="gusan" onclick="setLoc('gusan')">마산 구산면</button>
       <button type="button" class="pill" data-loc="gadeok" onclick="setLoc('gadeok')">가덕도</button>
       <button type="button" class="pill" data-loc="geoje" onclick="setLoc('geoje')">거제</button>
       <button type="button" class="pill" data-loc="tongyeong" onclick="setLoc('tongyeong')">통영</button>
-      <button type="button" class="pill" data-loc="gimhae" onclick="setLoc('gimhae')">김해</button>
       <button type="button" class="pill" data-loc="jeju" onclick="setLoc('jeju')">제주시</button>
     </div>
 
@@ -545,11 +546,11 @@
 
 <script>
   const LOCS = {
+    gimhae: { name: '김해시', lat: 35.228, lon: 128.889, marine: false },
     gusan: { name: '마산 구산면', lat: 35.095, lon: 128.575, marine: true },
     gadeok: { name: '가덕도', lat: 35.026, lon: 128.831, marine: true },
     geoje: { name: '거제', lat: 34.805, lon: 128.690, marine: true },
     tongyeong: { name: '통영', lat: 34.854, lon: 128.433, marine: true },
-    gimhae: { name: '김해시', lat: 35.228, lon: 128.889, marine: false },
     jeju: { name: '제주시', lat: 33.50, lon: 126.53, marine: true }
   };
 
@@ -574,7 +575,8 @@
   ];
 
   let curPax = localStorage.getItem('fox_pwa_pax') || '1-1';
-  let curLoc = localStorage.getItem('fox_pwa_loc') || 'gusan';
+  let curLoc = localStorage.getItem('fox_pwa_loc_v2') || 'gimhae';
+  let gpsCoords = null;
   let curAir = 'all';
 
   function setAir(air) {
@@ -695,13 +697,45 @@
 
   function setLoc(key) {
     curLoc = key;
-    localStorage.setItem('fox_pwa_loc', key);
+    localStorage.setItem('fox_pwa_loc_v2', key);
     document.querySelectorAll('[data-loc]').forEach(b => b.classList.toggle('active', b.dataset.loc === key));
+    if (key === 'gps') {
+      useMyLocation();
+      return;
+    }
     loadWeather();
   }
 
+  function useMyLocation() {
+    if (!navigator.geolocation) {
+      alert('이 기기에서는 위치 기능을 쓸 수 없어요.');
+      setLoc('gimhae');
+      return;
+    }
+    curLoc = 'gps';
+    document.querySelectorAll('[data-loc]').forEach(b => b.classList.toggle('active', b.dataset.loc === 'gps'));
+    document.getElementById('weather-status').textContent = '위치 찾는 중...';
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        gpsCoords = {
+          name: '현재 위치 (GPS)',
+          lat: Number(pos.coords.latitude.toFixed(4)),
+          lon: Number(pos.coords.longitude.toFixed(4)),
+          marine: true
+        };
+        localStorage.setItem('fox_pwa_loc_v2', 'gps');
+        loadWeather();
+      },
+      () => {
+        document.getElementById('weather-status').textContent = '위치 권한 필요';
+        setLoc('gimhae');
+      },
+      { enableHighAccuracy: false, timeout: 8000 }
+    );
+  }
+
   async function loadWeather() {
-    const loc = LOCS[curLoc] || LOCS.gusan;
+    const loc = (curLoc === 'gps' && gpsCoords) ? gpsCoords : (LOCS[curLoc] || LOCS.gimhae);
     document.getElementById('loc-title').textContent = `${loc.name} 실시간 날씨`;
     document.getElementById('weather-status').textContent = '갱신 중...';
 
