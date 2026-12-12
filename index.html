@@ -385,12 +385,12 @@
   </header>
 
   <nav class="tabs">
-    <button class="tab active" data-tab="flight" onclick="switchTab('flight')">✈️ 제주 항공권</button>
-    <button class="tab" data-tab="weather" onclick="switchTab('weather')">🌊 날씨 · 바다</button>
+    <button class="tab active" data-tab="weather" onclick="switchTab('weather')">🌊 날씨 · 바다</button>
+    <button class="tab" data-tab="flight" onclick="switchTab('flight')">✈️ 제주 항공권</button>
   </nav>
 
   <!-- FLIGHT TAB -->
-  <section id="panel-flight" class="panel active">
+  <section id="panel-flight" class="panel">
     <article class="card">
       <div class="card-head">
         <h2 class="card-title">부산(김해) → 제주 날짜 비교</h2>
@@ -467,7 +467,7 @@
   </section>
 
   <!-- WEATHER TAB -->
-  <section id="panel-weather" class="panel">
+  <section id="panel-weather" class="panel active">
     <div class="pills">
       <button type="button" class="pill active" data-loc="gusan" onclick="setLoc('gusan')">마산 구산면</button>
       <button type="button" class="pill" data-loc="gadeok" onclick="setLoc('gadeok')">가덕도</button>
