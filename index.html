@@ -529,7 +529,10 @@
         <span class="badge badge-orange" id="weather-status">불러오는 중</span>
       </div>
       <div class="weather-hero">
-        <div class="temp-big" id="temp-now">--°</div>
+        <div>
+          <div class="temp-big" id="temp-now">--°</div>
+          <div id="temp-minmax" style="font-size:12.5px;font-weight:700;color:var(--text-sub);margin-top:2px;">최저 --° / 최고 --°</div>
+        </div>
         <div class="weather-meta">
           <div id="weather-desc" style="font-weight:800;font-size:15px;color:var(--text);">-</div>
           <div id="feels-like">체감 --° · 습도 --%</div>
@@ -812,6 +815,7 @@
       const gustMs = c.wind_gusts_10m != null ? (c.wind_gusts_10m / 3.6).toFixed(1) : '-';
 
       document.getElementById('temp-now').textContent = `${Math.round(c.temperature_2m)}°`;
+      document.getElementById('temp-minmax').textContent = `최저 ${Math.round(wRes.daily.temperature_2m_min[0])}° / 최고 ${Math.round(wRes.daily.temperature_2m_max[0])}°`;
       document.getElementById('weather-desc').textContent = wmoText(c.weather_code);
       document.getElementById('feels-like').textContent = `체감 ${feels}° · 습도 ${c.relative_humidity_2m ?? '-'}%`;
       document.getElementById('wind-info').textContent = `${windDirKo(c.wind_direction_10m)} ${windMs}m/s (돌풍 ${gustMs}m/s)`;
