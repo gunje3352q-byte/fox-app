@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>여우의 제주·바다</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #f3f5f8;
+    --surface: #ffffff;
+    --surface-2: #eef2f6;
+    --text: #111827;
+    --text-sub: #64748b;
+    --border: rgba(15, 23, 42, 0.08);
+    --accent: #f97316;
+    --accent-soft: rgba(249, 115, 22, 0.12);
+    --blue: #2563eb;
+    --blue-soft: rgba(37, 99, 235, 0.12);
+    --green: #059669;
+    --green-soft: rgba(5, 150, 105, 0.12);
+    --radius: 18px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --text-sub: #94a3b8;
+      --border: rgba(248, 250, 252, 0.08);
+      --accent: #fb923c;
+      --accent-soft: rgba(251, 146, 60, 0.16);
+      --blue: #60a5fa;
+      --blue-soft: rgba(96, 165, 250, 0.16);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.16);
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', sans-serif;
+    line-height: 1.45;
+  }
+
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 16px 15px calc(28px + env(safe-area-inset-bottom));
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+  }
+
+  .sub {
+    margin: 2px 0 0;
+    font-size: 12.5px;
+    color: var(--text-sub);
+  }
+
+  .pill-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-sub);
+    border-radius: 999px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .tab {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-sub);
+    border-radius: 14px;
+    padding: 11px 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .tab.active {
+    background: var(--blue);
+    color: #fff;
+    border-color: transparent;
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 700;
+  }
+
+  .badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue);
+    white-space: nowrap;
+  }
+
+  .badge-green {
+    background: var(--green-soft);
+    color: var(--green);
+  }
+
+  .badge-orange {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .pill {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-sub);
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .pill.active {
+    background: var(--blue-soft);
+    color: var(--blue);
+    border-color: transparent;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .field {
+    background: var(--surface-2);
+    border-radius: 14px;
+    padding: 10px 12px;
+  }
+
+  .field-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-sub);
+    margin-bottom: 4px;
+  }
+
+  input[type="date"] {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+    outline: none;
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 11px 12px;
+    border-radius: 13px;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .btn-primary {
+    background: var(--blue);
+    color: #fff;
+    border-color: transparent;
+  }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 12px;
+    border-radius: 14px;
+    background: var(--surface-2);
+  }
+
+  .row-title {
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+
+  .row-sub {
+    font-size: 12px;
+    color: var(--text-sub);
+    margin-top: 2px;
+  }
+
+  .weather-hero {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 6px 0 12px;
+  }
+
+  .temp-big {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -1px;
+  }
+
+  .weather-meta {
+    text-align: right;
+    font-size: 13px;
+    color: var(--text-sub);
+  }
+
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .kpi {
+    background: var(--surface-2);
+    border-radius: 13px;
+    padding: 10px;
+    text-align: center;
+  }
+
+  .kpi-label {
+    font-size: 11px;
+    color: var(--text-sub);
+    margin-bottom: 3px;
+  }
+
+  .kpi-val {
+    font-size: 15px;
+    font-weight: 800;
+  }
+
+  .foot {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--text-sub);
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="brand-icon">🦊</div>
+      <div>
+        <h1>여우의 제주·바다</h1>
+        <p class="sub">부산→제주 최저가 &amp; 실시간 날씨·수온</p>
+      </div>
+    </div>
+    <button class="pill-btn" onclick="loadWeather()">새로고침</button>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="flight" onclick="switchTab('flight')">✈️ 제주 항공권</button>
+    <button class="tab" data-tab="weather" onclick="switchTab('weather')">🌊 날씨 · 바다</button>
+  </nav>
+
+  <!-- FLIGHT TAB -->
+  <section id="panel-flight" class="panel active">
+    <article class="card">
+      <div class="card-head">
+        <h2 class="card-title">부산(김해) → 제주 날짜 비교</h2>
+        <span class="badge">PUS ↔ CJU</span>
+      </div>
+
+      <div class="pills">
+        <button type="button" class="pill active" data-pax="1-1" onclick="setPax('1-1')">어른 1 + 소아 1 (24개월↑)</button>
+        <button type="button" class="pill" data-pax="2-1" onclick="setPax('2-1')">어른 2 + 소아 1</button>
+      </div>
+
+      <div class="grid-2">
+        <label class="field">
+          <div class="field-label">가는 날</div>
+          <input id="dep" type="date" onchange="updateLinks()">
+        </label>
+        <label class="field">
+          <div class="field-label">오는 날</div>
+          <input id="ret" type="date" onchange="updateLinks()">
+        </label>
+      </div>
+
+      <div class="actions">
+        <a id="naver-btn" class="btn btn-primary" target="_blank" rel="noopener">네이버 항공권 최저가</a>
+        <a id="sky-btn" class="btn" target="_blank" rel="noopener">스카이스캐너 비교</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <h2 class="card-title">📅 빠른 날짜 선택</h2>
+        <span class="badge badge-green">원클릭</span>
+      </div>
+      <div class="list">
+        <div class="row">
+          <div>
+            <div class="row-title">다음 주 평일 (2박 3일)</div>
+            <div class="row-sub" id="preset-1-sub">목~토 일정</div>
+          </div>
+          <button class="pill-btn" onclick="applyPreset(5, 7)">날짜 넣기</button>
+        </div>
+        <div class="row">
+          <div>
+            <div class="row-title">2주 뒤 평일 (2박 3일)</div>
+            <div class="row-sub" id="preset-2-sub">목~토 일정</div>
+          </div>
+          <button class="pill-btn" onclick="applyPreset(12, 14)">날짜 넣기</button>
+        </div>
+        <div class="row">
+          <div>
+            <div class="row-title">한 달 뒤 (2박 3일)</div>
+            <div class="row-sub" id="preset-3-sub">1월 일정</div>
+          </div>
+          <button class="pill-btn" onclick="applyPreset(26, 28)">날짜 넣기</button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- WEATHER TAB -->
+  <section id="panel-weather" class="panel">
+    <div class="pills">
+      <button type="button" class="pill active" data-loc="gusan" onclick="setLoc('gusan')">마산 구산면</button>
+      <button type="button" class="pill" data-loc="gimhae" onclick="setLoc('gimhae')">김해</button>
+      <button type="button" class="pill" data-loc="jeju" onclick="setLoc('jeju')">제주시</button>
+    </div>
+
+    <article class="card">
+      <div class="card-head">
+        <h2 class="card-title" id="loc-title">마산 구산면 실시간 날씨</h2>
+        <span class="badge badge-orange" id="weather-status">불러오는 중</span>
+      </div>
+      <div class="weather-hero">
+        <div class="temp-big" id="temp-now">--°</div>
+        <div class="weather-meta">
+          <div id="weather-desc">-</div>
+          <div id="feels-like">체감 --° · 바람 --km/h</div>
+        </div>
+      </div>
+      <div class="kpis">
+        <div class="kpi">
+          <div class="kpi-label">해수면 수온</div>
+          <div class="kpi-val" id="sea-temp">--°C</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">현재 파고</div>
+          <div class="kpi-val" id="wave-height">--m</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">강수 확률</div>
+          <div class="kpi-val" id="rain-prob">--%</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <h2 class="card-title">3일 예보</h2>
+        <span class="badge" id="updated-at">-</span>
+      </div>
+      <div class="list" id="daily-list">
+        <div class="row"><div class="row-title">예보를 불러오고 있어요...</div></div>
+      </div>
+    </article>
+  </section>
+
+  <p class="foot">실시간 기상 데이터: Open-Meteo (무료 공개 API) · 서버 비용 0원</p>
+</div>
+
+<script>
+  const LOCS = {
+    gusan: { name: '마산 구산면', lat: 35.09, lon: 128.56, marine: true },
+    gimhae: { name: '김해시', lat: 35.23, lon: 128.88, marine: false },
+    jeju: { name: '제주시', lat: 33.50, lon: 126.53, marine: true }
+  };
+
+  let curPax = localStorage.getItem('fox_pwa_pax') || '1-1';
+  let curLoc = localStorage.getItem('fox_pwa_loc') || 'gusan';
+
+  function fmtDate(d) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function addDays(base, days) {
+    const d = new Date(base);
+    d.setDate(d.getDate() + days);
+    return fmtDate(d);
+  }
+
+  function switchTab(name) {
+    document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + name));
+  }
+
+  function setPax(val) {
+    curPax = val;
+    localStorage.setItem('fox_pwa_pax', val);
+    document.querySelectorAll('[data-pax]').forEach(b => b.classList.toggle('active', b.dataset.pax === val));
+    updateLinks();
+  }
+
+  function applyPreset(d1, d2) {
+    const now = new Date();
+    document.getElementById('dep').value = addDays(now, d1);
+    document.getElementById('ret').value = addDays(now, d2);
+    updateLinks();
+  }
+
+  function updateLinks() {
+    const dep = document.getElementById('dep').value;
+    const ret = document.getElementById('ret').value;
+    if (!dep || !ret) return;
+    localStorage.setItem('fox_pwa_dep', dep);
+    localStorage.setItem('fox_pwa_ret', ret);
+
+    const [adult, child] = curPax.split('-');
+    const dCompact = dep.replaceAll('-', '');
+    const rCompact = ret.replaceAll('-', '');
+    const dShort = dCompact.slice(2);
+    const rShort = rCompact.slice(2);
+
+    document.getElementById('naver-btn').href =
+      `https://flight.naver.com/flights/domestic/PUS-CJU-${dCompact}/CJU-PUS-${rCompact}?adult=${adult}&child=${child}&infant=0&fareType=YC`;
+
+    const childrenAges = child === '1' ? '&childrenv2=5' : '';
+    document.getElementById('sky-btn').href =
+      `https://www.skyscanner.co.kr/transport/flights/pus/cju/${dShort}/${rShort}/?adults=${adult}${childrenAges}&cabinclass=economy&rtn=1`;
+  }
+
+  function wmoText(code) {
+    if (code === 0) return '맑음 ☀️';
+    if (code <= 3) return '구름 조금 ⛅';
+    if (code <= 48) return '안개 🌫️';
+    if (code <= 67) return '비 🌧️';
+    if (code <= 77) return '눈 ❄️';
+    if (code <= 82) return '소나기 🌦️';
+    return '흐림/뇌우 ⛈️';
+  }
+
+  function setLoc(key) {
+    curLoc = key;
+    localStorage.setItem('fox_pwa_loc', key);
+    document.querySelectorAll('[data-loc]').forEach(b => b.classList.toggle('active', b.dataset.loc === key));
+    loadWeather();
+  }
+
+  async function loadWeather() {
+    const loc = LOCS[curLoc] || LOCS.gusan;
+    document.getElementById('loc-title').textContent = `${loc.name} 실시간 날씨`;
+    document.getElementById('weather-status').textContent = '갱신 중...';
+
+    try {
+      const wUrl = `https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia/Seoul&forecast_days=4`;
+      const mUrl = `https://marine-api.open-meteo.com/v1/marine?latitude=${loc.lat}&longitude=${loc.lon}&current=wave_height,sea_surface_temperature&timezone=Asia/Seoul`;
+
+      const [wRes, mRes] = await Promise.all([
+        fetch(wUrl).then(r => r.json()),
+        loc.marine ? fetch(mUrl).then(r => r.json()).catch(() => null) : Promise.resolve(null)
+      ]);
+
+      const c = wRes.current;
+      document.getElementById('temp-now').textContent = `${Math.round(c.temperature_2m)}°`;
+      document.getElementById('weather-desc').textContent = wmoText(c.weather_code);
+      document.getElementById('feels-like').textContent = `체감 ${Math.round(c.apparent_temperature)}° · 바람 ${Math.round(c.wind_speed_10m)}km/h`;
+      document.getElementById('rain-prob').textContent = `${wRes.daily.precipitation_probability_max[0] ?? 0}%`;
+
+      if (mRes && mRes.current) {
+        document.getElementById('sea-temp').textContent = mRes.current.sea_surface_temperature != null ? `${mRes.current.sea_surface_temperature.toFixed(1)}°C` : '육지';
+        document.getElementById('wave-height').textContent = mRes.current.wave_height != null ? `${mRes.current.wave_height.toFixed(1)}m` : '-';
+      } else {
+        document.getElementById('sea-temp').textContent = '내륙';
+        document.getElementById('wave-height').textContent = '-';
+      }
+
+      const days = wRes.daily;
+      const html = days.time.slice(0, 3).map((dt, i) => {
+        const label = i === 0 ? '오늘' : (i === 1 ? '내일' : '모레');
+        return `<div class="row">
+          <div>
+            <div class="row-title">${label} (${dt.slice(5)}) · ${wmoText(days.weather_code[i])}</div>
+            <div class="row-sub">강수확률 ${days.precipitation_probability_max[i] ?? 0}%</div>
+          </div>
+          <div style="font-weight:800;font-size:14px;">${Math.round(days.temperature_2m_min[i])}° / ${Math.round(days.temperature_2m_max[i])}°</div>
+        </div>`;
+      }).join('');
+      document.getElementById('daily-list').innerHTML = html;
+
+      const now = new Date();
+      document.getElementById('weather-status').textContent = '실시간';
+      document.getElementById('updated-at').textContent = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')} 갱신`;
+    } catch (e) {
+      document.getElementById('weather-status').textContent = '오류';
+    }
+  }
+
+  (function init() {
+    const now = new Date();
+    const depEl = document.getElementById('dep');
+    const retEl = document.getElementById('ret');
+    depEl.value = localStorage.getItem('fox_pwa_dep') || addDays(now, 5);
+    retEl.value = localStorage.getItem('fox_pwa_ret') || addDays(now, 7);
+    document.getElementById('preset-1-sub').textContent = `${addDays(now, 5)} ~ ${addDays(now, 7)}`;
+    document.getElementById('preset-2-sub').textContent = `${addDays(now, 12)} ~ ${addDays(now, 14)}`;
+    document.getElementById('preset-3-sub').textContent = `${addDays(now, 26)} ~ ${addDays(now, 28)}`;
+
+    setPax(curPax);
+    setLoc(curLoc);
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+  })();
+</script>
+</body>
+</html>

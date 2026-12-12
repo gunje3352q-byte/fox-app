@@ -1,0 +1,17 @@
+{
+  "name": "여우의 제주·바다",
+  "short_name": "제주·바다",
+  "description": "부산-제주 항공권 최저가 비교 & 마산 구산면 실시간 날씨·수온",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
