@@ -311,10 +311,52 @@
     line-height: 1.5;
   }
 
+  .loc-bar {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+    align-items: center;
+  }
+
+  .loc-select {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-sub);
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    outline: none;
+    cursor: pointer;
+  }
+
+  .loc-select.active {
+    background: var(--blue-soft);
+    color: var(--blue);
+    border-color: transparent;
+  }
+
+  .summary-box {
+    background: var(--blue-soft);
+    color: var(--text);
+    border-radius: 14px;
+    padding: 11px 13px;
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    line-height: 1.45;
+  }
+
   .kpis {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
+  }
+
+  .kpis.kpis-2 {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .kpi {
@@ -350,18 +392,18 @@
   }
 
   .hour-item {
-    min-width: 68px;
+    min-width: 82px;
     background: var(--surface-2);
-    border-radius: 14px;
-    padding: 10px 8px;
+    border-radius: 15px;
+    padding: 12px 10px;
     text-align: center;
     flex-shrink: 0;
   }
 
-  .hour-time { font-size: 11.5px; color: var(--text-sub); font-weight: 600; }
-  .hour-icon { font-size: 20px; margin: 4px 0; }
-  .hour-temp { font-size: 14px; font-weight: 800; }
-  .hour-sub { font-size: 11px; color: var(--text-sub); margin-top: 2px; }
+  .hour-time { font-size: 12.5px; color: var(--text-sub); font-weight: 700; }
+  .hour-icon { font-size: 24px; margin: 5px 0; }
+  .hour-temp { font-size: 16px; font-weight: 800; }
+  .hour-sub { font-size: 12px; color: var(--text-sub); margin-top: 3px; font-weight: 600; }
 
   .foot {
     text-align: center;
@@ -468,35 +510,39 @@
 
   <!-- WEATHER TAB -->
   <section id="panel-weather" class="panel active">
-    <div class="pills">
+    <div class="loc-bar">
       <button type="button" class="pill" data-loc="gps" onclick="useMyLocation()">📍 내 위치</button>
-      <button type="button" class="pill active" data-loc="gimhae" onclick="setLoc('gimhae')">김해</button>
-      <button type="button" class="pill" data-loc="gusan" onclick="setLoc('gusan')">마산 구산면</button>
-      <button type="button" class="pill" data-loc="gadeok" onclick="setLoc('gadeok')">가덕도</button>
-      <button type="button" class="pill" data-loc="geoje" onclick="setLoc('geoje')">거제</button>
-      <button type="button" class="pill" data-loc="tongyeong" onclick="setLoc('tongyeong')">통영</button>
-      <button type="button" class="pill" data-loc="jeju" onclick="setLoc('jeju')">제주시</button>
+      <button type="button" class="pill active" data-loc="gimhae" onclick="setLoc('gimhae')">🏠 김해</button>
+      <select id="sea-select" class="loc-select" onchange="if(this.value) setLoc(this.value)">
+        <option value="">🌊 바다 선택 ▾</option>
+        <option value="gusan">🌊 마산 구산면</option>
+        <option value="gadeok">🌊 가덕도</option>
+        <option value="geoje">🌊 거제</option>
+        <option value="tongyeong">🌊 통영</option>
+        <option value="jeju">🌊 제주시</option>
+      </select>
     </div>
 
     <article class="card">
       <div class="card-head">
-        <h2 class="card-title" id="loc-title">마산 구산면 실시간 날씨</h2>
+        <h2 class="card-title" id="loc-title">김해시 실시간 날씨</h2>
         <span class="badge badge-orange" id="weather-status">불러오는 중</span>
       </div>
       <div class="weather-hero">
         <div class="temp-big" id="temp-now">--°</div>
         <div class="weather-meta">
-          <div id="weather-desc" style="font-weight:700;color:var(--text);">-</div>
+          <div id="weather-desc" style="font-weight:800;font-size:15px;color:var(--text);">-</div>
           <div id="feels-like">체감 --° · 습도 --%</div>
-          <div id="wind-info">풍향 - · 바람 -m/s (돌풍 -m/s)</div>
+          <div id="wind-info">풍향 - · 바람 -m/s</div>
         </div>
       </div>
-      <div class="kpis">
-        <div class="kpi">
+      <div class="summary-box" id="summary-box">오늘 날씨 요약 불러오는 중...</div>
+      <div class="kpis kpis-2" id="kpi-grid">
+        <div class="kpi" id="kpi-sea" style="display:none;">
           <div class="kpi-label">해수면 수온</div>
           <div class="kpi-val" id="sea-temp">--°C</div>
         </div>
-        <div class="kpi">
+        <div class="kpi" id="kpi-wave" style="display:none;">
           <div class="kpi-label">현재 파고</div>
           <div class="kpi-val" id="wave-height">--m</div>
         </div>
@@ -517,13 +563,13 @@
           <div class="kpi-val" id="sun-val">--:--</div>
         </div>
       </div>
-      <a class="btn btn-full" href="https://www.badatime.com/" target="_blank" rel="noopener">🌊 바다타임 물때표 바로 보기</a>
+      <a id="badatime-btn" class="btn btn-full" style="display:none;" href="https://www.badatime.com/" target="_blank" rel="noopener">🌊 바다타임 물때표 바로 보기</a>
     </article>
 
     <article class="card">
       <div class="card-head">
-        <h2 class="card-title">시간대별 예보 (24시간)</h2>
-        <span class="badge badge-green">강수 · 바람</span>
+        <h2 class="card-title">시간대별 예보 (3시간 간격)</h2>
+        <span class="badge badge-green">기온 · 강수 · 바람</span>
       </div>
       <div class="hourly-scroll" id="hourly-list">
         <div class="hour-item"><div class="hour-time">불러오는 중</div></div>
@@ -699,6 +745,14 @@
     curLoc = key;
     localStorage.setItem('fox_pwa_loc_v2', key);
     document.querySelectorAll('[data-loc]').forEach(b => b.classList.toggle('active', b.dataset.loc === key));
+    const seaSel = document.getElementById('sea-select');
+    if (['gusan', 'gadeok', 'geoje', 'tongyeong', 'jeju'].includes(key)) {
+      seaSel.value = key;
+      seaSel.classList.add('active');
+    } else {
+      seaSel.value = '';
+      seaSel.classList.remove('active');
+    }
     if (key === 'gps') {
       useMyLocation();
       return;
@@ -714,6 +768,8 @@
     }
     curLoc = 'gps';
     document.querySelectorAll('[data-loc]').forEach(b => b.classList.toggle('active', b.dataset.loc === 'gps'));
+    document.getElementById('sea-select').value = '';
+    document.getElementById('sea-select').classList.remove('active');
     document.getElementById('weather-status').textContent = '위치 찾는 중...';
     navigator.geolocation.getCurrentPosition(
       (pos) => {
@@ -751,24 +807,29 @@
       ]);
 
       const c = wRes.current;
+      const feels = Math.round(c.apparent_temperature);
       const windMs = (c.wind_speed_10m / 3.6).toFixed(1);
       const gustMs = c.wind_gusts_10m != null ? (c.wind_gusts_10m / 3.6).toFixed(1) : '-';
 
       document.getElementById('temp-now').textContent = `${Math.round(c.temperature_2m)}°`;
       document.getElementById('weather-desc').textContent = wmoText(c.weather_code);
-      document.getElementById('feels-like').textContent = `체감 ${Math.round(c.apparent_temperature)}° · 습도 ${c.relative_humidity_2m ?? '-'}%`;
+      document.getElementById('feels-like').textContent = `체감 ${feels}° · 습도 ${c.relative_humidity_2m ?? '-'}%`;
       document.getElementById('wind-info').textContent = `${windDirKo(c.wind_direction_10m)} ${windMs}m/s (돌풍 ${gustMs}m/s)`;
       document.getElementById('rain-prob').textContent = `${wRes.daily.precipitation_probability_max[0] ?? 0}%`;
 
-      if (mRes && mRes.current) {
+      const hasMarine = Boolean(mRes && mRes.current && (mRes.current.sea_surface_temperature != null || mRes.current.wave_height != null));
+      const kpiGrid = document.getElementById('kpi-grid');
+      document.getElementById('kpi-sea').style.display = hasMarine ? '' : 'none';
+      document.getElementById('kpi-wave').style.display = hasMarine ? '' : 'none';
+      document.getElementById('badatime-btn').style.display = hasMarine ? '' : 'none';
+      kpiGrid.classList.toggle('kpis-2', !hasMarine);
+
+      if (hasMarine) {
         const st = mRes.current.sea_surface_temperature;
         const wh = mRes.current.wave_height;
         const wp = mRes.current.wave_period;
-        document.getElementById('sea-temp').textContent = st != null ? `${st.toFixed(1)}°C` : '육지';
+        document.getElementById('sea-temp').textContent = st != null ? `${st.toFixed(1)}°C` : '-';
         document.getElementById('wave-height').textContent = wh != null ? `${wh.toFixed(1)}m${wp ? '·' + Math.round(wp) + 's' : ''}` : '-';
-      } else {
-        document.getElementById('sea-temp').textContent = '내륙';
-        document.getElementById('wave-height').textContent = '-';
       }
 
       if (aRes && aRes.current) {
@@ -783,34 +844,54 @@
       const ss = (wRes.daily.sunset?.[0] || '').slice(11, 16);
       document.getElementById('sun-val').textContent = sr && ss ? `${sr}·${ss}` : '-';
 
-      // Hourly 24h from current hour
+      // Summary banner
       const nowIso = c.time.slice(0, 13);
       let startIdx = wRes.hourly.time.findIndex(t => t.slice(0, 13) >= nowIso);
       if (startIdx < 0) startIdx = 0;
+
+      let rainHour = null;
+      for (let idx = startIdx; idx < Math.min(startIdx + 24, wRes.hourly.time.length); idx++) {
+        if ((wRes.hourly.precipitation_probability[idx] ?? 0) >= 50) {
+          rainHour = wRes.hourly.time[idx].slice(11, 13) + '시';
+          break;
+        }
+      }
+      const rainTip = rainHour ? `☔ ${rainHour}쯤 비 소식(50%↑) · 우산 챙기세요` : '☀️ 24시간 내 큰 비 소식 없어요';
+      const coatTip = feels <= 4 ? '패딩·두꺼운 외투 필수' : (feels <= 11 ? '자켓·코트 추천' : '가벼운 겉옷 OK');
+      const seaTip = hasMarine && mRes.current.wave_height != null
+        ? (mRes.current.wave_height >= 1.0 ? ` · 🌊 파도 높음(${mRes.current.wave_height.toFixed(1)}m)` : ` · 🌊 바다 잔잔(${mRes.current.wave_height.toFixed(1)}m)`)
+        : '';
+      document.getElementById('summary-box').innerHTML = `${rainTip}<br><span style="font-weight:600;color:var(--text-sub);">체감 ${feels}° (${coatTip})${seaTip}</span>`;
+
+      // Hourly 24h in 3h steps for clean readability
       const mHourlyMap = {};
       if (mRes && mRes.hourly && mRes.hourly.time) {
         mRes.hourly.time.forEach((mt, mi) => {
           mHourlyMap[mt.slice(0, 13)] = mRes.hourly.wave_height?.[mi];
         });
       }
-      const hHtml = wRes.hourly.time.slice(startIdx, startIdx + 24).map((t, idx) => {
+      const hItems = [];
+      for (let step = 0; step <= 24; step += 3) {
+        const i = startIdx + step;
+        if (i >= wRes.hourly.time.length) break;
+        const t = wRes.hourly.time[i];
         const hh = t.slice(11, 13) + '시';
-        const temp = Math.round(wRes.hourly.temperature_2m[startIdx + idx]);
-        const prob = wRes.hourly.precipitation_probability[startIdx + idx] ?? 0;
-        const ws = (wRes.hourly.wind_speed_10m[startIdx + idx] / 3.6).toFixed(1);
-        const emo = wmoEmoji(wRes.hourly.weather_code[startIdx + idx]);
-        const wv = mHourlyMap[t.slice(0, 13)];
+        const temp = Math.round(wRes.hourly.temperature_2m[i]);
+        const prob = wRes.hourly.precipitation_probability[i] ?? 0;
+        const ws = (wRes.hourly.wind_speed_10m[i] / 3.6).toFixed(1);
+        const emo = wmoEmoji(wRes.hourly.weather_code[i]);
+        const wv = hasMarine ? mHourlyMap[t.slice(0, 13)] : null;
         const wvHtml = wv != null ? `<div class="hour-sub">🌊${wv.toFixed(1)}m</div>` : '';
-        return `<div class="hour-item">
-          <div class="hour-time">${idx === 0 ? '지금' : hh}</div>
+        hItems.push(`<div class="hour-item">
+          <div class="hour-time">${step === 0 ? '지금' : hh}</div>
           <div class="hour-icon">${emo}</div>
           <div class="hour-temp">${temp}°</div>
           <div class="hour-sub">💧${prob}%</div>
           <div class="hour-sub">${ws}m/s</div>
           ${wvHtml}
-        </div>`;
-      }).join('');
-      document.getElementById('hourly-list').innerHTML = hHtml;
+        </div>`);
+      }
+      document.getElementById('hourly-list').innerHTML = hItems.join('');
 
       // 7-day forecast
       const days = wRes.daily;
