@@ -149,7 +149,7 @@
     margin-bottom: 10px;
   }
 
-  .card-title {
+  .card-title { word-break: keep-all;
     margin: 0;
     font-size: 15.5px;
     font-weight: 700;
@@ -518,12 +518,13 @@
         <a id="naver-btn" class="btn btn-primary" target="_blank" rel="noopener">네이버 항공권 최저가</a>
         <a id="sky-btn" class="btn" target="_blank" rel="noopener">스카이스캐너 비교</a>
       </div>
+      <p id="date-warn" class="row-sub" style="display:none;margin-top:8px;color:#dc2626;font-weight:700;"></p>
     </article>
 
     <article class="card">
       <div class="card-head">
         <h2 class="card-title">부산→제주 오전~낮 참고 운임</h2>
-        <span class="badge badge-orange">12/13 기준 · 참고용</span>
+        <span class="badge badge-orange" id="flight-badge">12/13 기준 · 참고용</span>
       </div>
       <div class="pills" style="margin-bottom:10px;">
         <button type="button" class="pill active" data-air="all" onclick="setAir('all')">전체</button>
@@ -533,7 +534,7 @@
         <button type="button" class="pill" data-air="대한항공" onclick="setAir('대한항공')">대한항공</button>
       </div>
       <div class="list" id="flight-list"></div>
-      <p class="row-sub" style="margin-top:8px;">* 12/13 오전~낮 특가 조사 기준(편도 1인). 오후편·실시간 잔여석/총액은 위 '네이버·스카이스캐너' 버튼에서 확인하세요.</p>
+      <p class="row-sub" id="flight-note" style="margin-top:8px;">* 12/13 오전~낮 특가 조사 기준(편도 1인). 오후편·실시간 잔여석/총액은 위 '네이버·스카이스캐너' 버튼에서 확인하세요.</p>
     </article>
 
     <article class="card">
@@ -544,24 +545,24 @@
       <div class="list">
         <div class="row">
           <div>
-            <div class="row-title">다음 주 평일 (2박 3일)</div>
-            <div class="row-sub" id="preset-1-sub">목~토 일정</div>
+            <div class="row-title">다음 주말 (금~일, 2박 3일)</div>
+            <div class="row-sub" id="preset-1-sub">금~일 일정</div>
           </div>
-          <button class="pill-btn" onclick="applyPreset(5, 7)">날짜 넣기</button>
+          <button class="pill-btn" onclick="applyPreset(0)">날짜 넣기</button>
         </div>
         <div class="row">
           <div>
-            <div class="row-title">2주 뒤 평일 (2박 3일)</div>
-            <div class="row-sub" id="preset-2-sub">목~토 일정</div>
+            <div class="row-title">그다음 주말 (금~일, 2박 3일)</div>
+            <div class="row-sub" id="preset-2-sub">금~일 일정</div>
           </div>
-          <button class="pill-btn" onclick="applyPreset(12, 14)">날짜 넣기</button>
+          <button class="pill-btn" onclick="applyPreset(1)">날짜 넣기</button>
         </div>
         <div class="row">
           <div>
-            <div class="row-title">한 달 뒤 (2박 3일)</div>
+            <div class="row-title">한 달 뒤 주말 (금~일, 2박 3일)</div>
             <div class="row-sub" id="preset-3-sub">1월 일정</div>
           </div>
-          <button class="pill-btn" onclick="applyPreset(26, 28)">날짜 넣기</button>
+          <button class="pill-btn" onclick="applyPreset(3)">날짜 넣기</button>
         </div>
       </div>
     </article>
@@ -570,7 +571,7 @@
   <!-- WEATHER TAB -->
   <section id="panel-weather" class="panel active">
     <div class="search-bar">
-      <input type="text" id="loc-search-input" class="search-input" placeholder="🔍 바다·항구·지역 검색 (예: 거제, 기장, 주문진, 여수)" onkeydown="if(event.key==='Enter') searchLocation()">
+      <input type="text" id="loc-search-input" class="search-input" placeholder="🔍 바다·지역 검색 (예: 거제, 주문진)" onkeydown="if(event.key==='Enter') searchLocation()">
       <button type="button" class="search-btn" onclick="searchLocation()">검색</button>
     </div>
     <div class="search-suggests" id="search-suggests">
@@ -588,7 +589,7 @@
       <button type="button" class="pill" data-loc="gps" onclick="useMyLocation()">📍 내 위치</button>
       <button type="button" class="pill active" data-loc="gimhae" onclick="setLoc('gimhae')">🏠 김해</button>
       <select id="sea-select" class="loc-select" onchange="if(this.value) setLoc(this.value)">
-        <option value="">🌊 바다 목록 전체 ▾</option>
+        <option value="">🌊 바다 목록 전체</option>
         <optgroup label="경남 · 부산 바다">
           <option value="gusan">🌊 마산 구산면 (수온·파고)</option>
           <option value="gadeok">🌊 가덕도 대항</option>
@@ -673,7 +674,7 @@
           <div class="kpi-val" id="sun-val">--:--</div>
         </div>
       </div>
-      <a id="badatime-btn" class="btn btn-full" style="display:none;" href="https://www.badatime.com/" target="_blank" rel="noopener">🌊 바다타임 물때표 바로 보기</a>
+      <a id="badatime-btn" class="btn btn-full" style="display:none;" href="https://www.badatime.com/" target="_blank" rel="noopener">🌊 바다타임에서 물때표 검색하기</a>
     </article>
 
     <article class="card">
@@ -805,17 +806,43 @@
     updateLinks();
   }
 
-  function applyPreset(d1, d2) {
-    const now = new Date();
-    document.getElementById('dep').value = addDays(now, d1);
-    document.getElementById('ret').value = addDays(now, d2);
+  function nextFriday(weeksAhead) {
+    const d = new Date();
+    d.setHours(0, 0, 0, 0);
+    let diff = (5 - d.getDay() + 7) % 7; // 5 = 금요일
+    if (diff === 0) diff = 7; // 오늘이 금요일이면 다음 주 금요일
+    d.setDate(d.getDate() + diff + weeksAhead * 7);
+    return d;
+  }
+
+  function applyPreset(weeksAhead) {
+    const fri = nextFriday(weeksAhead);
+    document.getElementById('dep').value = fmtDate(fri);
+    document.getElementById('ret').value = addDays(fri, 2);
     updateLinks();
+    // 날짜가 바뀐 걸 바로 볼 수 있게 가는 날 칸으로 이동
+    document.getElementById('dep').scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
   function updateLinks() {
     const dep = document.getElementById('dep').value;
     const ret = document.getElementById('ret').value;
     if (!dep || !ret) return;
+    const today = fmtDate(new Date());
+    const warn = document.getElementById('date-warn');
+    let msg = '';
+    if (dep < today) msg = '가는 날이 과거 날짜예요. 오늘 이후로 골라주세요.';
+    else if (ret < dep) msg = '오는 날이 가는 날보다 앞이에요. 날짜를 다시 확인해 주세요.';
+    document.getElementById('ret').min = dep;
+    ['naver-btn', 'sky-btn'].forEach(id => {
+      const a = document.getElementById(id);
+      a.style.opacity = msg ? '0.4' : '';
+      a.style.pointerEvents = msg ? 'none' : '';
+      if (msg) a.removeAttribute('href');
+    });
+    warn.textContent = msg;
+    warn.style.display = msg ? '' : 'none';
+    if (msg) return;
     localStorage.setItem('fox_pwa_dep', dep);
     localStorage.setItem('fox_pwa_ret', ret);
 
@@ -831,7 +858,7 @@
     const childCnt = Number(child) || 0;
     const childrenAges = childCnt > 0 ? '&childrenv2=' + Array(childCnt).fill('5').join('|') : '';
     document.getElementById('sky-btn').href =
-      `https://www.skyscanner.co.kr/transport/flights/pus/cju/${dShort}/${rShort}/?adults=${adult}${childrenAges}&cabinclass=economy&rtn=1`;
+      `https://www.skyscanner.co.kr/transport/flights/pus/cju/${dShort}/${rShort}/?adultsv2=${adult}${childrenAges}&cabinclass=economy&rtn=1`;
   }
 
   function wmoEmoji(code) {
@@ -1108,11 +1135,27 @@
     const now = new Date();
     const depEl = document.getElementById('dep');
     const retEl = document.getElementById('ret');
-    depEl.value = localStorage.getItem('fox_pwa_dep') || addDays(now, 5);
-    retEl.value = localStorage.getItem('fox_pwa_ret') || addDays(now, 7);
-    document.getElementById('preset-1-sub').textContent = `${addDays(now, 5)} ~ ${addDays(now, 7)}`;
-    document.getElementById('preset-2-sub').textContent = `${addDays(now, 12)} ~ ${addDays(now, 14)}`;
-    document.getElementById('preset-3-sub').textContent = `${addDays(now, 26)} ~ ${addDays(now, 28)}`;
+    const todayStr = fmtDate(now);
+    depEl.min = todayStr;
+    retEl.min = todayStr;
+    const savedDep = localStorage.getItem('fox_pwa_dep');
+    const savedRet = localStorage.getItem('fox_pwa_ret');
+    depEl.value = (savedDep && savedDep >= todayStr) ? savedDep : fmtDate(nextFriday(0));
+    retEl.value = (savedRet && savedRet >= depEl.value) ? savedRet : addDays(new Date(depEl.value + 'T00:00:00'), 2);
+    const presetSub = (w) => {
+      const f = nextFriday(w);
+      return `${fmtDate(f)} (금) ~ ${addDays(f, 2)} (일)`;
+    };
+    document.getElementById('preset-1-sub').textContent = presetSub(0);
+    document.getElementById('preset-2-sub').textContent = presetSub(1);
+    document.getElementById('preset-3-sub').textContent = presetSub(3);
+    // 항공편 참고 운임은 2026-12-13 조사 스냅샷이라 오래될수록 경고를 붙임
+    const dataAge = Math.floor((new Date(todayStr) - new Date('2026-12-13')) / 86400000);
+    if (dataAge > 0) {
+      document.getElementById('flight-badge').textContent = `12/13 기준 · ${dataAge}일 전 조사 · 참고용`;
+      document.getElementById('flight-note').textContent =
+        `* 12/13 오전~낮 특가 조사 기준(편도 1인)이라 지금 가격과 다를 수 있어요. 오후편·실시간 잔여석/총액은 위 '네이버·스카이스캐너' 버튼에서 확인하세요.`;
+    }
 
     setPax(curPax);
     setAir('all');
