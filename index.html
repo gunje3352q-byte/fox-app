@@ -522,8 +522,8 @@
 
     <article class="card">
       <div class="card-head">
-        <h2 class="card-title">내일(12/13 일) 부산→제주 시간대별</h2>
-        <span class="badge badge-orange">12/12 22:30 기준</span>
+        <h2 class="card-title">부산→제주 오전~낮 참고 운임</h2>
+        <span class="badge badge-orange">12/13 기준 · 참고용</span>
       </div>
       <div class="pills" style="margin-bottom:10px;">
         <button type="button" class="pill active" data-air="all" onclick="setAir('all')">전체</button>
@@ -533,7 +533,7 @@
         <button type="button" class="pill" data-air="대한항공" onclick="setAir('대한항공')">대한항공</button>
       </div>
       <div class="list" id="flight-list"></div>
-      <p class="row-sub" style="margin-top:8px;">* 편도 1인 기준(특가·할인석). 실시간 잔여석/총액은 위 '네이버 항공권 최저가'에서 확인하세요.</p>
+      <p class="row-sub" style="margin-top:8px;">* 12/13 오전~낮 특가 조사 기준(편도 1인). 오후편·실시간 잔여석/총액은 위 '네이버·스카이스캐너' 버튼에서 확인하세요.</p>
     </article>
 
     <article class="card">
@@ -828,7 +828,8 @@
     document.getElementById('naver-btn').href =
       `https://flight.naver.com/flights/domestic/PUS-CJU-${dCompact}/CJU-PUS-${rCompact}?adult=${adult}&child=${child}&infant=0&fareType=YC`;
 
-    const childrenAges = child === '1' ? '&childrenv2=5' : '';
+    const childCnt = Number(child) || 0;
+    const childrenAges = childCnt > 0 ? '&childrenv2=' + Array(childCnt).fill('5').join('|') : '';
     document.getElementById('sky-btn').href =
       `https://www.skyscanner.co.kr/transport/flights/pus/cju/${dShort}/${rShort}/?adults=${adult}${childrenAges}&cabinclass=economy&rtn=1`;
   }
