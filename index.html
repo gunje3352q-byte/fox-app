@@ -338,6 +338,65 @@
     border-color: transparent;
   }
 
+  .search-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .search-input {
+    flex: 1;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    outline: none;
+  }
+
+  .search-input:focus {
+    border-color: var(--blue);
+    background: var(--surface);
+  }
+
+  .search-btn {
+    border: none;
+    background: var(--text);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .search-suggests {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .suggest-tag {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text-sub);
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .suggest-tag:hover, .suggest-tag.active {
+    background: var(--blue-soft);
+    color: var(--blue);
+    border-color: transparent;
+  }
+
   .summary-box {
     background: var(--blue-soft);
     color: var(--text);
@@ -510,16 +569,64 @@
 
   <!-- WEATHER TAB -->
   <section id="panel-weather" class="panel active">
+    <div class="search-bar">
+      <input type="text" id="loc-search-input" class="search-input" placeholder="🔍 바다·항구·지역 검색 (예: 거제, 기장, 주문진, 여수)" onkeydown="if(event.key==='Enter') searchLocation()">
+      <button type="button" class="search-btn" onclick="searchLocation()">검색</button>
+    </div>
+    <div class="search-suggests" id="search-suggests">
+      <span style="font-size:12px;color:var(--text-sub);padding:5px 2px;">자주 찾는 바다:</span>
+      <button type="button" class="suggest-tag" onclick="setLoc('gusan')">마산 구산면</button>
+      <button type="button" class="suggest-tag" onclick="setLoc('gadeok')">가덕도</button>
+      <button type="button" class="suggest-tag" onclick="setLoc('geoje')">거제 능포</button>
+      <button type="button" class="suggest-tag" onclick="setLoc('tongyeong')">통영 미륵도</button>
+      <button type="button" class="suggest-tag" onclick="setLoc('kijang')">기장 대변항</button>
+      <button type="button" class="suggest-tag" onclick="setLoc('yeosu')">여수 돌산</button>
+      <button type="button" class="suggest-tag" onclick="setLoc('gangneung')">강릉 안목</button>
+      <button type="button" class="suggest-tag" onclick="setLoc('jeju')">제주 한림</button>
+    </div>
     <div class="loc-bar">
       <button type="button" class="pill" data-loc="gps" onclick="useMyLocation()">📍 내 위치</button>
       <button type="button" class="pill active" data-loc="gimhae" onclick="setLoc('gimhae')">🏠 김해</button>
       <select id="sea-select" class="loc-select" onchange="if(this.value) setLoc(this.value)">
-        <option value="">🌊 바다 선택 ▾</option>
-        <option value="gusan">🌊 마산 구산면</option>
-        <option value="gadeok">🌊 가덕도</option>
-        <option value="geoje">🌊 거제</option>
-        <option value="tongyeong">🌊 통영</option>
-        <option value="jeju">🌊 제주시</option>
+        <option value="">🌊 바다 목록 전체 ▾</option>
+        <optgroup label="경남 · 부산 바다">
+          <option value="gusan">🌊 마산 구산면 (수온·파고)</option>
+          <option value="gadeok">🌊 가덕도 대항</option>
+          <option value="geoje">🌊 거제 능포/와현</option>
+          <option value="tongyeong">🌊 통영 미륵도/달아</option>
+          <option value="namhae">🌊 남해 상주/미조</option>
+          <option value="samcheonpo">🌊 삼천포 대방</option>
+          <option value="jinhae">🌊 진해 속천/안골</option>
+          <option value="kijang">🌊 부산 기장 대변항</option>
+          <option value="songjeong">🌊 부산 송정/해운대</option>
+          <option value="dadaepo">🌊 부산 다대포</option>
+        </optgroup>
+        <optgroup label="동해 바다">
+          <option value="pohang">🌊 포항 호미곶/영일대</option>
+          <option value="ulsan">🌊 울산 방어진/간절곶</option>
+          <option value="yeongdeok">🌊 영덕 강구항</option>
+          <option value="uljin">🌊 울진 후포항</option>
+          <option value="samcheok">🌊 삼척 임원항</option>
+          <option value="donghae">🌊 동해 묵호항</option>
+          <option value="gangneung">🌊 강릉 안목/경포</option>
+          <option value="yangyang">🌊 양양 남애/인구</option>
+          <option value="sokcho">🌊 속초 대포항/영금정</option>
+          <option value="goseong">🌊 고성 아야진</option>
+        </optgroup>
+        <optgroup label="남해 · 서해 · 제주">
+          <option value="yeosu">🌊 여수 돌산/국동</option>
+          <option value="wando">🌊 완도항/신지도</option>
+          <option value="goheung">🌊 고흥 녹동항</option>
+          <option value="mokpo">🌊 목포 평화광장</option>
+          <option value="boryeong">🌊 보령 대천/오천</option>
+          <option value="taeanseo">🌊 태안 안면도/백사장</option>
+          <option value="incheon">🌊 인천 영종도/을왕리</option>
+          <option value="jeju">🌊 제주시 삼양/도두</option>
+          <option value="seogwipo">🌊 서귀포 중문/법환</option>
+          <option value="hallim">🌊 제주 한림/협재</option>
+          <option value="seongsan">🌊 제주 성산일출봉</option>
+          <option value="ulleung">🌊 울릉도 도동항</option>
+        </optgroup>
       </select>
     </div>
 
@@ -571,7 +678,7 @@
 
     <article class="card">
       <div class="card-head">
-        <h2 class="card-title">시간대별 예보 (3시간 간격)</h2>
+        <h2 class="card-title">시간대별 예보 (2시간 간격)</h2>
         <span class="badge badge-green">기온 · 강수 · 바람</span>
       </div>
       <div class="hourly-scroll" id="hourly-list">
@@ -596,11 +703,41 @@
 <script>
   const LOCS = {
     gimhae: { name: '김해시', lat: 35.228, lon: 128.889, marine: false },
+    // 경남 · 부산
     gusan: { name: '마산 구산면', lat: 35.095, lon: 128.575, marine: true },
-    gadeok: { name: '가덕도', lat: 35.026, lon: 128.831, marine: true },
-    geoje: { name: '거제', lat: 34.805, lon: 128.690, marine: true },
-    tongyeong: { name: '통영', lat: 34.854, lon: 128.433, marine: true },
-    jeju: { name: '제주시', lat: 33.50, lon: 126.53, marine: true }
+    gadeok: { name: '가덕도 대항', lat: 35.026, lon: 128.831, marine: true },
+    geoje: { name: '거제 능포', lat: 34.805, lon: 128.690, marine: true },
+    tongyeong: { name: '통영 미륵도', lat: 34.854, lon: 128.433, marine: true },
+    namhae: { name: '남해 상주', lat: 34.721, lon: 127.994, marine: true },
+    samcheonpo: { name: '삼천포 대방', lat: 34.931, lon: 128.068, marine: true },
+    jinhae: { name: '진해 안골', lat: 35.148, lon: 128.742, marine: true },
+    kijang: { name: '기장 대변항', lat: 35.222, lon: 129.227, marine: true },
+    songjeong: { name: '부산 송정', lat: 35.178, lon: 129.201, marine: true },
+    dadaepo: { name: '부산 다대포', lat: 35.048, lon: 128.966, marine: true },
+    // 동해
+    pohang: { name: '포항 호미곶', lat: 36.079, lon: 129.569, marine: true },
+    ulsan: { name: '울산 방어진', lat: 35.485, lon: 129.418, marine: true },
+    yeongdeok: { name: '영덕 강구항', lat: 36.362, lon: 129.389, marine: true },
+    uljin: { name: '울진 후포항', lat: 36.677, lon: 129.452, marine: true },
+    samcheok: { name: '삼척 임원항', lat: 37.234, lon: 129.345, marine: true },
+    donghae: { name: '동해 묵호항', lat: 37.548, lon: 129.117, marine: true },
+    gangneung: { name: '강릉 안목', lat: 37.771, lon: 128.948, marine: true },
+    yangyang: { name: '양양 남애항', lat: 37.954, lon: 128.784, marine: true },
+    sokcho: { name: '속초 대포항', lat: 38.188, lon: 128.611, marine: true },
+    goseong: { name: '고성 아야진', lat: 38.271, lon: 128.552, marine: true },
+    // 남해 · 서해 · 제주
+    yeosu: { name: '여수 돌산', lat: 34.708, lon: 127.756, marine: true },
+    wando: { name: '완도항', lat: 34.316, lon: 126.758, marine: true },
+    goheung: { name: '고흥 녹동항', lat: 34.528, lon: 127.135, marine: true },
+    mokpo: { name: '목포 평화광장', lat: 34.793, lon: 126.425, marine: true },
+    boryeong: { name: '보령 대천항', lat: 36.326, lon: 126.508, marine: true },
+    taeanseo: { name: '태안 안면도', lat: 36.524, lon: 126.344, marine: true },
+    incheon: { name: '인천 을왕리', lat: 37.447, lon: 126.372, marine: true },
+    jeju: { name: '제주시 도두', lat: 33.512, lon: 126.471, marine: true },
+    seogwipo: { name: '서귀포 법환', lat: 33.238, lon: 126.516, marine: true },
+    hallim: { name: '제주 한림/협재', lat: 33.398, lon: 126.241, marine: true },
+    seongsan: { name: '제주 성산', lat: 33.462, lon: 126.932, marine: true },
+    ulleung: { name: '울릉도 도동항', lat: 37.484, lon: 130.906, marine: true }
   };
 
   const TOMORROW_FLIGHTS = [
@@ -744,12 +881,57 @@
     return `${names[d.getDay()]}요일`;
   }
 
+  let customLoc = null;
+
+  async function searchLocation() {
+    const q = (document.getElementById('loc-search-input').value || '').trim();
+    if (!q) {
+      alert('검색할 바다나 지역 이름을 입력해 주세요 (예: 거제, 기장, 주문진)');
+      return;
+    }
+    // 1. Check local preset list first (exact or partial match)
+    const matchedKey = Object.keys(LOCS).find(k => LOCS[k].name.includes(q) || q.includes(LOCS[k].name.split(' ')[0]));
+    if (matchedKey) {
+      customLoc = null;
+      setLoc(matchedKey);
+      return;
+    }
+    // 2. Query Open-Meteo geocoding API
+    document.getElementById('weather-status').textContent = '지역 검색 중...';
+    try {
+      const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=3&language=ko&countryCode=KR`;
+      const res = await fetch(geoUrl).then(r => r.json());
+      if (res && res.results && res.results.length > 0) {
+        const r = res.results[0];
+        customLoc = {
+          name: `${r.name}${r.admin1 ? ' (' + r.admin1 + ')' : ''}`,
+          lat: Number(r.latitude.toFixed(4)),
+          lon: Number(r.longitude.toFixed(4)),
+          marine: true
+        };
+        curLoc = 'custom';
+        localStorage.setItem('fox_pwa_loc_v2', 'custom');
+        document.querySelectorAll('[data-loc]').forEach(b => b.classList.remove('active'));
+        document.getElementById('sea-select').value = '';
+        document.getElementById('sea-select').classList.remove('active');
+        loadWeather();
+      } else {
+        alert(`'${q}' 검색 결과를 찾지 못했어요. 시/군 단위나 아래 바다 목록에서 골라보세요.`);
+        document.getElementById('weather-status').textContent = '실시간';
+      }
+    } catch (e) {
+      alert('검색 중 오류가 발생했어요. 잠시 후 다시 시도해 주세요.');
+      document.getElementById('weather-status').textContent = '실시간';
+    }
+  }
+
   function setLoc(key) {
+    customLoc = null;
     curLoc = key;
     localStorage.setItem('fox_pwa_loc_v2', key);
     document.querySelectorAll('[data-loc]').forEach(b => b.classList.toggle('active', b.dataset.loc === key));
     const seaSel = document.getElementById('sea-select');
-    if (['gusan', 'gadeok', 'geoje', 'tongyeong', 'jeju'].includes(key)) {
+    if (key !== 'gps' && key !== 'gimhae' && key !== 'custom') {
       seaSel.value = key;
       seaSel.classList.add('active');
     } else {
@@ -794,7 +976,9 @@
   }
 
   async function loadWeather() {
-    const loc = (curLoc === 'gps' && gpsCoords) ? gpsCoords : (LOCS[curLoc] || LOCS.gimhae);
+    const loc = (curLoc === 'custom' && customLoc)
+      ? customLoc
+      : ((curLoc === 'gps' && gpsCoords) ? gpsCoords : (LOCS[curLoc] || LOCS.gimhae));
     document.getElementById('loc-title').textContent = `${loc.name} 실시간 날씨`;
     document.getElementById('weather-status').textContent = '갱신 중...';
 
@@ -875,7 +1059,7 @@
         });
       }
       const hItems = [];
-      for (let step = 0; step <= 24; step += 3) {
+      for (let step = 0; step <= 24; step += 2) {
         const i = startIdx + step;
         if (i >= wRes.hourly.time.length) break;
         const t = wRes.hourly.time[i];
