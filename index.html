@@ -494,6 +494,14 @@
   .card { border: 0; }
   .tab { border: 0; background: var(--surface); border-radius: 16px; }
   .pill,.field,.row,.kpi,.tide-item,.hour-item,.summary-box { border-radius: 16px; }
+
+  .news-item { display:block; text-decoration:none; padding:13px 2px; border-bottom:1px solid var(--border); }
+  .news-item:last-child { border-bottom:0; }
+  .news-title { font-size:16px; font-weight:700; color:var(--text); line-height:1.45; }
+  .news-meta { font-size:12.5px; color:var(--text-sub); margin-top:4px; }
+  .news-links { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .news-link { display:block; text-decoration:none; background:var(--surface); border-radius:16px; padding:16px; color:var(--text); font-weight:800; font-size:16px; }
+  .news-link small { display:block; font-weight:500; color:var(--text-sub); font-size:12.5px; margin-top:3px; }
 </style>
 </head>
 <body>
@@ -521,15 +529,11 @@
         <span><span class="hc-title">바다 물때</span><div class="hc-sub">만조·간조와 파고</div></span>
       </button>
     </div>
-    <button type="button" class="home-card home-wide" onclick="switchTab('flight')">
-      <span class="hc-icon">✈️</span>
-      <span><span class="hc-title">부산 → 제주 항공권</span><div class="hc-sub">날짜별 가격 비교하기</div></span>
+    <button type="button" class="home-card home-wide" onclick="switchTab('news')">
+      <span class="hc-icon">📰</span>
+      <span><span class="hc-title">오늘 뉴스</span><div class="hc-sub">주요 소식 모아보기</div></span>
     </button>
-    <a class="home-card home-wide" style="margin-top:12px;" href="https://chat.gonipro.app/a/mp3fjBZTxTc" target="_blank" rel="noopener">
-      <span class="hc-icon">🦊</span>
-      <span><span class="hc-title">여우방 바로가기</span><div class="hc-sub">셋톡 여우방으로 이동하기</div></span>
-    </a>
-    <div class="home-search">
+<div class="home-search">
       <p>어디 날씨가 궁금하세요?</p>
       <div class="actions">
         <button type="button" class="btn" onclick="switchTab('weather')">📍 지역 날씨 보기</button>
@@ -538,80 +542,37 @@
     </div>
   </section>
 
-  <!-- FLIGHT TAB -->
-  <section id="panel-flight" class="panel">
+  <!-- NEWS TAB -->
+  <section id="panel-news" class="panel">
     <article class="card">
       <div class="card-head">
-        <h2 class="card-title">부산(김해) → 제주 날짜 비교</h2>
-        <span class="badge">PUS ↔ CJU</span>
+        <h2 class="card-title">📰 오늘 뉴스</h2>
+        <span class="badge" id="news-status">최신 헤드라인</span>
       </div>
-
-      <div class="pills">
-        <button type="button" class="pill active" data-pax="1-1" onclick="setPax('1-1')">어른 1 + 소아 1 (24개월↑)</button>
-        <button type="button" class="pill" data-pax="2-1" onclick="setPax('2-1')">어른 2 + 소아 1</button>
+      <div class="pills" style="margin-bottom:6px;">
+        <button type="button" class="pill active" data-news="top" onclick="setNewsTopic('top')">주요뉴스</button>
+        <button type="button" class="pill" data-news="정치" onclick="setNewsTopic('정치')">정치</button>
+        <button type="button" class="pill" data-news="경제" onclick="setNewsTopic('경제')">경제</button>
+        <button type="button" class="pill" data-news="사회" onclick="setNewsTopic('사회')">사회</button>
+        <button type="button" class="pill" data-news="날씨" onclick="setNewsTopic('날씨')">날씨</button>
+        <button type="button" class="pill" data-news="스포츠" onclick="setNewsTopic('스포츠')">스포츠</button>
+        <button type="button" class="pill" data-news="김해 경남" onclick="setNewsTopic('김해 경남')">김해·경남</button>
       </div>
-
-      <div class="grid-2">
-        <label class="field">
-          <div class="field-label">가는 날</div>
-          <input id="dep" type="date" onchange="updateLinks()">
-        </label>
-        <label class="field">
-          <div class="field-label">오는 날</div>
-          <input id="ret" type="date" onchange="updateLinks()">
-        </label>
-      </div>
-
-      <div class="actions">
-        <a id="naver-btn" class="btn btn-primary" target="_blank" rel="noopener">네이버 항공권 최저가</a>
-        <a id="sky-btn" class="btn" target="_blank" rel="noopener">스카이스캐너 비교</a>
-      </div>
-      <p id="date-warn" class="row-sub" style="display:none;margin-top:8px;color:#dc2626;font-weight:700;"></p>
+      <div id="news-list"><p class="row-sub">뉴스를 불러오는 중이에요…</p></div>
+      <p class="row-sub" style="margin-top:8px;">제목을 누르면 기사로 이동해요. 헤드라인이 안 뜨면 아래 뉴스 사이트에서 바로 보세요.</p>
     </article>
 
     <article class="card">
       <div class="card-head">
-        <h2 class="card-title">부산→제주 오전~낮 참고 운임</h2>
-        <span class="badge badge-orange" id="flight-badge">12/13 기준 · 참고용</span>
+        <h2 class="card-title">뉴스 사이트 바로가기</h2>
       </div>
-      <div class="pills" style="margin-bottom:10px;">
-        <button type="button" class="pill active" data-air="all" onclick="setAir('all')">전체</button>
-        <button type="button" class="pill" data-air="에어부산" onclick="setAir('에어부산')">에어부산</button>
-        <button type="button" class="pill" data-air="진에어" onclick="setAir('진에어')">진에어</button>
-        <button type="button" class="pill" data-air="제주항공" onclick="setAir('제주항공')">제주항공</button>
-        <button type="button" class="pill" data-air="대한항공" onclick="setAir('대한항공')">대한항공</button>
-      </div>
-      <div class="list" id="flight-list"></div>
-      <p class="row-sub" id="flight-note" style="margin-top:8px;">* 12/13 오전~낮 특가 조사 기준(편도 1인). 오후편·실시간 잔여석/총액은 위 '네이버·스카이스캐너' 버튼에서 확인하세요.</p>
-    </article>
-
-    <article class="card">
-      <div class="card-head">
-        <h2 class="card-title">📅 빠른 날짜 선택</h2>
-        <span class="badge badge-green">원클릭</span>
-      </div>
-      <div class="list">
-        <div class="row">
-          <div>
-            <div class="row-title">다음 주말 (금~일, 2박 3일)</div>
-            <div class="row-sub" id="preset-1-sub">금~일 일정</div>
-          </div>
-          <button class="pill-btn" onclick="applyPreset(0)">날짜 넣기</button>
-        </div>
-        <div class="row">
-          <div>
-            <div class="row-title">그다음 주말 (금~일, 2박 3일)</div>
-            <div class="row-sub" id="preset-2-sub">금~일 일정</div>
-          </div>
-          <button class="pill-btn" onclick="applyPreset(1)">날짜 넣기</button>
-        </div>
-        <div class="row">
-          <div>
-            <div class="row-title">한 달 뒤 주말 (금~일, 2박 3일)</div>
-            <div class="row-sub" id="preset-3-sub">1월 일정</div>
-          </div>
-          <button class="pill-btn" onclick="applyPreset(3)">날짜 넣기</button>
-        </div>
+      <div class="news-links">
+        <a class="news-link" href="https://news.naver.com" target="_blank" rel="noopener">네이버 뉴스<small>분야별 주요 기사</small></a>
+        <a class="news-link" href="https://news.daum.net" target="_blank" rel="noopener">다음 뉴스<small>실시간 이슈</small></a>
+        <a class="news-link" href="https://www.yna.co.kr" target="_blank" rel="noopener">연합뉴스<small>속보 중심</small></a>
+        <a class="news-link" href="https://news.kbs.co.kr" target="_blank" rel="noopener">KBS 뉴스<small>방송 뉴스</small></a>
+        <a class="news-link" href="https://imnews.imbc.com" target="_blank" rel="noopener">MBC 뉴스<small>방송 뉴스</small></a>
+        <a class="news-link" href="https://news.sbs.co.kr" target="_blank" rel="noopener">SBS 뉴스<small>방송 뉴스</small></a>
       </div>
     </article>
   </section>
@@ -814,47 +775,12 @@
     ulleung: { name: '울릉도 도동항', lat: 37.484, lon: 130.906, marine: true }
   };
 
-  const TOMORROW_FLIGHTS = [
-    { dep: '06:30', arr: '07:30', air: '대한항공', seat: '특가석', price: 45800 },
-    { dep: '06:55', arr: '08:00', air: '에어부산', seat: '특가(수하물유료)', price: 32900 },
-    { dep: '07:15', arr: '08:15', air: '진에어', seat: '특가석', price: 37000 },
-    { dep: '07:30', arr: '08:30', air: '에어부산', seat: '특가(수하물유료)', price: 32900 },
-    { dep: '07:30', arr: '08:35', air: '진에어', seat: '특가석', price: 39300 },
-    { dep: '07:50', arr: '08:55', air: '에어부산', seat: '할인석', price: 46500 },
-    { dep: '08:10', arr: '09:15', air: '제주항공', seat: '특가석', price: 39700 },
-    { dep: '08:10', arr: '09:10', air: '대한항공', seat: '특가석', price: 57900 },
-    { dep: '09:00', arr: '10:10', air: '제주항공', seat: '할인석', price: 60400 },
-    { dep: '09:05', arr: '10:15', air: '에어부산', seat: '할인석', price: 86700 },
-    { dep: '10:25', arr: '11:25', air: '진에어', seat: '할인석', price: 63100 },
-    { dep: '11:10', arr: '12:15', air: '에어부산', seat: '할인석', price: 56000 },
-    { dep: '11:10', arr: '12:10', air: '대한항공', seat: '특가석', price: 62900 },
-    { dep: '12:30', arr: '13:30', air: '제주항공', seat: '특가석', price: 43100 },
-    { dep: '12:50', arr: '13:55', air: '에어부산', seat: '할인석', price: 42800 },
-    { dep: '13:20', arr: '14:20', air: '진에어', seat: '특가석', price: 43000 },
-    { dep: '13:55', arr: '15:00', air: '에어부산', seat: '할인석', price: 42800 }
-  ];
 
-  let curPax = localStorage.getItem('fox_pwa_pax') || '1-1';
   let curLoc = localStorage.getItem('fox_pwa_loc_v2') || 'gimhae';
   let curSeaLoc = localStorage.getItem('fox_pwa_sea_loc') || 'geoje';
   let customSeaLoc = null;
   let gpsCoords = null;
-  let curAir = 'all';
 
-  function setAir(air) {
-    curAir = air;
-    document.querySelectorAll('[data-air]').forEach(b => b.classList.toggle('active', b.dataset.air === air));
-    const list = curAir === 'all' ? TOMORROW_FLIGHTS : TOMORROW_FLIGHTS.filter(f => f.air === curAir);
-    document.getElementById('flight-list').innerHTML = list.map(f => `
-      <div class="row">
-        <div>
-          <div class="row-title">${f.dep} → ${f.arr} · ${f.air}</div>
-          <div class="row-sub">${f.seat}</div>
-        </div>
-        <div style="font-weight:800;font-size:15.5px;color:var(--blue);">${f.price.toLocaleString()}원~</div>
-      </div>
-    `).join('');
-  }
 
   function fmtDate(d) {
     const y = d.getFullYear();
@@ -872,74 +798,19 @@
   function refreshAll() {
     loadWeather();
     loadSea();
+    if (newsLoaded) loadNews(true);
   }
 
   function switchTab(name) {
     document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
     document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + name));
+    if (name === 'news') loadNews();
+    window.scrollTo({ top: 0 });
   }
 
-  function setPax(val) {
-    curPax = val;
-    localStorage.setItem('fox_pwa_pax', val);
-    document.querySelectorAll('[data-pax]').forEach(b => b.classList.toggle('active', b.dataset.pax === val));
-    updateLinks();
-  }
 
-  function nextFriday(weeksAhead) {
-    const d = new Date();
-    d.setHours(0, 0, 0, 0);
-    let diff = (5 - d.getDay() + 7) % 7; // 5 = 금요일
-    if (diff === 0) diff = 7; // 오늘이 금요일이면 다음 주 금요일
-    d.setDate(d.getDate() + diff + weeksAhead * 7);
-    return d;
-  }
 
-  function applyPreset(weeksAhead) {
-    const fri = nextFriday(weeksAhead);
-    document.getElementById('dep').value = fmtDate(fri);
-    document.getElementById('ret').value = addDays(fri, 2);
-    updateLinks();
-    // 날짜가 바뀐 걸 바로 볼 수 있게 가는 날 칸으로 이동
-    document.getElementById('dep').scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
 
-  function updateLinks() {
-    const dep = document.getElementById('dep').value;
-    const ret = document.getElementById('ret').value;
-    if (!dep || !ret) return;
-    const today = fmtDate(new Date());
-    const warn = document.getElementById('date-warn');
-    let msg = '';
-    if (dep < today) msg = '가는 날이 과거 날짜예요. 오늘 이후로 골라주세요.';
-    else if (ret < dep) msg = '오는 날이 가는 날보다 앞이에요. 날짜를 다시 확인해 주세요.';
-    document.getElementById('ret').min = dep;
-    ['naver-btn', 'sky-btn'].forEach(id => {
-      const a = document.getElementById(id);
-      a.style.opacity = msg ? '0.4' : '';
-      a.style.pointerEvents = msg ? 'none' : '';
-      if (msg) a.removeAttribute('href');
-    });
-    warn.textContent = msg;
-    warn.style.display = msg ? '' : 'none';
-    if (msg) return;
-    localStorage.setItem('fox_pwa_dep', dep);
-    localStorage.setItem('fox_pwa_ret', ret);
-
-    const [adult, child] = curPax.split('-');
-    const dCompact = dep.replaceAll('-', '');
-    const rCompact = ret.replaceAll('-', '');
-    const dShort = dCompact.slice(2);
-    const rShort = rCompact.slice(2);
-
-    document.getElementById('naver-btn').href =
-      `https://flight.naver.com/flights/domestic/PUS-CJU-${dCompact}/CJU-PUS-${rCompact}?adult=${adult}&child=${child}&infant=0&fareType=YC`;
-
-    const childCnt = Number(child) || 0;
-    const childrenAges = childCnt > 0 ? '&childrenv2=' + Array(childCnt).fill('5').join('|') : '';
-    document.getElementById('sky-btn').href =
-      `https://www.skyscanner.co.kr/transport/flights/pus/cju/${dShort}/${rShort}/?adultsv2=${adult}${childrenAges}&cabinclass=economy&rtn=1`;
-  }
 
   function wmoEmoji(code) {
     if (code === 0) return '☀️';
@@ -1357,34 +1228,84 @@
     }
   }
 
-  (function init() {
-    const now = new Date();
-    const depEl = document.getElementById('dep');
-    const retEl = document.getElementById('ret');
-    const todayStr = fmtDate(now);
-    depEl.min = todayStr;
-    retEl.min = todayStr;
-    const savedDep = localStorage.getItem('fox_pwa_dep');
-    const savedRet = localStorage.getItem('fox_pwa_ret');
-    depEl.value = (savedDep && savedDep >= todayStr) ? savedDep : fmtDate(nextFriday(0));
-    retEl.value = (savedRet && savedRet >= depEl.value) ? savedRet : addDays(new Date(depEl.value + 'T00:00:00'), 2);
-    const presetSub = (w) => {
-      const f = nextFriday(w);
-      return `${fmtDate(f)} (금) ~ ${addDays(f, 2)} (일)`;
-    };
-    document.getElementById('preset-1-sub').textContent = presetSub(0);
-    document.getElementById('preset-2-sub').textContent = presetSub(1);
-    document.getElementById('preset-3-sub').textContent = presetSub(3);
-    // 항공편 참고 운임은 2026-12-13 조사 스냅샷이라 오래될수록 경고를 붙임
-    const dataAge = Math.floor((new Date(todayStr) - new Date('2026-12-13')) / 86400000);
-    if (dataAge > 0) {
-      document.getElementById('flight-badge').textContent = `12/13 기준 · ${dataAge}일 전 조사 · 참고용`;
-      document.getElementById('flight-note').textContent =
-        `* 12/13 오전~낮 특가 조사 기준(편도 1인)이라 지금 가격과 다를 수 있어요. 오후편·실시간 잔여석/총액은 위 '네이버·스카이스캐너' 버튼에서 확인하세요.`;
-    }
+  let curNewsTopic = 'top';
+  let newsLoaded = false;
+  let newsCache = {};
 
-    setPax(curPax);
-    setAir('all');
+  function escHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  function setNewsTopic(topic) {
+    curNewsTopic = topic;
+    document.querySelectorAll('[data-news]').forEach(b => b.classList.toggle('active', b.dataset.news === topic));
+    loadNews();
+  }
+
+  async function loadNews(force) {
+    const listEl = document.getElementById('news-list');
+    const statusEl = document.getElementById('news-status');
+    if (!listEl) return;
+    const cached = newsCache[curNewsTopic];
+    if (!force && cached && Date.now() - cached.at < 10 * 60 * 1000) {
+      listEl.innerHTML = cached.html;
+      newsLoaded = true;
+      return;
+    }
+    listEl.innerHTML = '<p class="row-sub">뉴스를 불러오는 중이에요…</p>';
+    if (statusEl) statusEl.textContent = '불러오는 중';
+    const rss = curNewsTopic === 'top'
+      ? 'https://news.google.com/rss?hl=ko&gl=KR&ceid=KR:ko'
+      : 'https://news.google.com/rss/search?q=' + encodeURIComponent(curNewsTopic) + '&hl=ko&gl=KR&ceid=KR:ko';
+    const proxies = [
+      'https://api.allorigins.win/raw?url=' + encodeURIComponent(rss),
+      'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(rss)
+    ];
+    let xmlText = null;
+    for (const url of proxies) {
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 8000);
+        const res = await fetch(url, { signal: ctrl.signal });
+        clearTimeout(timer);
+        if (!res.ok) continue;
+        const text = await res.text();
+        if (text && text.includes('<item>')) { xmlText = text; break; }
+      } catch (e) { /* 다음 프록시 시도 */ }
+    }
+    if (!xmlText) {
+      listEl.innerHTML = '<p class="row-sub">헤드라인을 불러오지 못했어요. 아래 뉴스 사이트 바로가기를 이용해 주세요.</p>';
+      if (statusEl) statusEl.textContent = '연결 실패';
+      return;
+    }
+    try {
+      const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+      const items = Array.from(doc.querySelectorAll('item')).slice(0, 15);
+      if (!items.length) throw new Error('empty');
+      const html = items.map(item => {
+        const title = item.querySelector('title')?.textContent || '';
+        const link = item.querySelector('link')?.textContent || '#';
+        const source = item.querySelector('source')?.textContent || '';
+        const pub = item.querySelector('pubDate')?.textContent || '';
+        let when = '';
+        if (pub) {
+          const d = new Date(pub);
+          if (!isNaN(d)) when = d.toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+        }
+        const meta = [source, when].filter(Boolean).join(' · ');
+        return `<a class="news-item" href="${escHtml(link)}" target="_blank" rel="noopener"><div class="news-title">${escHtml(title)}</div>${meta ? `<div class="news-meta">${escHtml(meta)}</div>` : ''}</a>`;
+      }).join('');
+      listEl.innerHTML = html;
+      newsCache[curNewsTopic] = { at: Date.now(), html };
+      newsLoaded = true;
+      if (statusEl) statusEl.textContent = '최신 헤드라인';
+    } catch (e) {
+      listEl.innerHTML = '<p class="row-sub">헤드라인을 불러오지 못했어요. 아래 뉴스 사이트 바로가기를 이용해 주세요.</p>';
+      if (statusEl) statusEl.textContent = '연결 실패';
+    }
+  }
+
+  (function init() {
     setLoc(curLoc);
     setSeaLoc(curSeaLoc);
 
