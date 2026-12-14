@@ -1277,38 +1277,49 @@
     }
     listEl.innerHTML = '<p class="row-sub">뉴스를 불러오는 중이에요…</p>';
     if (statusEl) statusEl.textContent = '불러오는 중';
-    const rss = curNewsTopic === 'top'
-      ? 'https://news.google.com/rss?hl=ko&gl=KR&ceid=KR:ko'
-      : 'https://news.google.com/rss/search?q=' + encodeURIComponent(curNewsTopic) + '&hl=ko&gl=KR&ceid=KR:ko';
-    const enc = encodeURIComponent(rss);
-    // 순서대로 시도: rss2json(JSON) → allorigins raw(XML) → allorigins get(JSON 안 XML)
-    const attempts = [
-      async () => {
-        const res = await fetchWithTimeout('https://api.rss2json.com/v1/api.json?rss_url=' + enc);
-        const data = await res.json();
-        if (data.status !== 'ok' || !Array.isArray(data.items) || !data.items.length) throw new Error('empty');
-        return data.items.slice(0, 15).map(it => {
-          let title = it.title || '';
-          let source = it.author || '';
-          const m = title.match(/^(.*) - ([^-]+)$/);
-          if (!source && m) { title = m[1]; source = m[2].trim(); }
-          return { title, link: it.link || '#', source, pub: it.pubDate || '' };
-        }).filter(it => it.title);
-      },
-      async () => {
-        const res = await fetchWithTimeout('https://api.allorigins.win/raw?url=' + enc);
-        const items = parseRssItems(await res.text());
-        if (!items.length) throw new Error('empty');
-        return items;
-      },
-      async () => {
-        const res = await fetchWithTimeout('https://api.allorigins.win/get?url=' + enc);
-        const data = await res.json();
-        const items = parseRssItems(data.contents || '');
-        if (!items.length) throw new Error('empty');
-        return items;
+    const topic = curNewsTopic;
+    // 구글 뉴스 검색 RSS는 변환 서비스에서 자주 막혀서, 분야별 언론사 RSS를 쓴다
+    const NEWS_FEEDS = {
+      'top':      { rss: 'https://www.yna.co.kr/rss/news.xml', source: '연합뉴스' },
+      '정치':     { rss: 'https://www.yna.co.kr/rss/politics.xml', source: '연합뉴스' },
+      '경제':     { rss: 'https://www.yna.co.kr/rss/economy.xml', source: '연합뉴스' },
+      '사회':     { rss: 'https://www.yna.co.kr/rss/society.xml', source: '연합뉴스' },
+      '날씨':     { rss: 'https://www.yonhapnewstv.co.kr/category/news/weather/feed/', source: '연합뉴스TV' },
+      '스포츠':   { rss: 'https://www.yna.co.kr/rss/sports.xml', source: '연합뉴스' },
+      '김해 경남': { rss: 'https://www.gimhaenews.co.kr/rss/allArticle.xml', source: '김해뉴스',
+                    fallback: 'https://www.yna.co.kr/rss/local.xml', fallbackSource: '연합뉴스' }
+    };
+    const feed = NEWS_FEEDS[topic] || NEWS_FEEDS['top'];
+    const viaRss2json = (rssUrl, sourceName) => async () => {
+      const url = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(rssUrl);
+      let res;
+      try {
+        res = await fetchWithTimeout(url);
+      } catch (e) {
+        // 무료 한도로 잠깐 막히면(429 등) 조금 쉬었다가 한 번 더
+        await new Promise(r => setTimeout(r, 1800));
+        res = await fetchWithTimeout(url);
       }
-    ];
+      const data = await res.json();
+      if (data.status !== 'ok' || !Array.isArray(data.items) || !data.items.length) throw new Error('empty');
+      return data.items.slice(0, 15).map(it => {
+        let title = it.title || '';
+        let source = it.author || sourceName || '';
+        const m = title.match(/^(.*) - ([^-]+)$/);
+        if (!it.author && !sourceName && m) { title = m[1]; source = m[2].trim(); }
+        return { title, link: it.link || '#', source, pub: it.pubDate || '' };
+      }).filter(it => it.title);
+    };
+    const viaAllorigins = (rssUrl, sourceName) => async () => {
+      const res = await fetchWithTimeout('https://api.allorigins.win/raw?url=' + encodeURIComponent(rssUrl));
+      const items = parseRssItems(await res.text());
+      if (!items.length) throw new Error('empty');
+      items.forEach(it => { if (!it.source) it.source = sourceName || ''; });
+      return items;
+    };
+    const attempts = [viaRss2json(feed.rss, feed.source)];
+    if (feed.fallback) attempts.push(viaRss2json(feed.fallback, feed.fallbackSource));
+    attempts.push(viaAllorigins(feed.rss, feed.source));
     let items = null;
     for (const attempt of attempts) {
       try {
@@ -1316,6 +1327,7 @@
         if (items && items.length) break;
       } catch (e) { items = null; /* 다음 방법 시도 */ }
     }
+    if (topic !== curNewsTopic) return;
     if (!items || !items.length) {
       listEl.innerHTML = '<p class="row-sub">헤드라인을 불러오지 못했어요. 아래 뉴스 사이트 바로가기를 이용해 주세요.</p>';
       if (statusEl) statusEl.textContent = '연결 실패';
@@ -1326,7 +1338,7 @@
       return `<a class="news-item" href="${escHtml(it.link)}" target="_blank" rel="noopener"><div class="news-title">${escHtml(it.title)}</div>${meta ? `<div class="news-meta">${escHtml(meta)}</div>` : ''}</a>`;
     }).join('');
     listEl.innerHTML = html;
-    newsCache[curNewsTopic] = { at: Date.now(), html };
+    newsCache[topic] = { at: Date.now(), html };
     newsLoaded = true;
     if (statusEl) statusEl.textContent = '최신 헤드라인';
   }
