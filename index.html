@@ -49,7 +49,8 @@
     background: var(--bg);
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', sans-serif;
-    line-height: 1.45;
+    font-size: 16.5px;
+    line-height: 1.5;
   }
 
   .wrap {
@@ -79,19 +80,19 @@
     background: var(--accent-soft);
     display: grid;
     place-items: center;
-    font-size: 20px;
+    font-size: 22px;
   }
 
   h1 {
     margin: 0;
-    font-size: 19px;
+    font-size: 21px;
     font-weight: 800;
     letter-spacing: -0.3px;
   }
 
   .sub {
     margin: 2px 0 0;
-    font-size: 12.5px;
+    font-size: 14px;
     color: var(--text-sub);
   }
 
@@ -101,7 +102,7 @@
     color: var(--text-sub);
     border-radius: 999px;
     padding: 7px 12px;
-    font-size: 12px;
+    font-size: 13.5px;
     font-weight: 600;
     cursor: pointer;
   }
@@ -118,10 +119,11 @@
     background: var(--surface);
     color: var(--text-sub);
     border-radius: 14px;
-    padding: 11px 6px;
-    font-size: 13.5px;
+    padding: 12px 4px;
+    font-size: 15px;
     font-weight: 700;
     cursor: pointer;
+    white-space: nowrap;
   }
 
   .tab.active {
@@ -151,12 +153,12 @@
 
   .card-title { word-break: keep-all;
     margin: 0;
-    font-size: 15.5px;
+    font-size: 17px;
     font-weight: 700;
   }
 
   .badge {
-    font-size: 11.5px;
+    font-size: 13px;
     font-weight: 700;
     padding: 4px 9px;
     border-radius: 999px;
@@ -188,7 +190,7 @@
     color: var(--text-sub);
     padding: 7px 12px;
     border-radius: 999px;
-    font-size: 12.5px;
+    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
   }
@@ -213,7 +215,7 @@
   }
 
   .field-label {
-    font-size: 11px;
+    font-size: 12.5px;
     font-weight: 700;
     color: var(--text-sub);
     margin-bottom: 4px;
@@ -224,7 +226,7 @@
     border: 0;
     background: transparent;
     color: var(--text);
-    font-size: 14px;
+    font-size: 15.5px;
     font-weight: 700;
     outline: none;
   }
@@ -242,7 +244,7 @@
     gap: 6px;
     padding: 11px 12px;
     border-radius: 13px;
-    font-size: 13.5px;
+    font-size: 15px;
     font-weight: 700;
     text-decoration: none;
     border: 1px solid var(--border);
@@ -280,12 +282,12 @@
   }
 
   .row-title {
-    font-size: 13.5px;
+    font-size: 15px;
     font-weight: 700;
   }
 
   .row-sub {
-    font-size: 12px;
+    font-size: 13.5px;
     color: var(--text-sub);
     margin-top: 2px;
   }
@@ -299,14 +301,14 @@
   }
 
   .temp-big {
-    font-size: 38px;
+    font-size: 42px;
     font-weight: 800;
     letter-spacing: -1px;
   }
 
   .weather-meta {
     text-align: right;
-    font-size: 12.5px;
+    font-size: 14px;
     color: var(--text-sub);
     line-height: 1.5;
   }
@@ -326,7 +328,7 @@
     color: var(--text-sub);
     padding: 8px 12px;
     border-radius: 999px;
-    font-size: 13px;
+    font-size: 14.5px;
     font-weight: 700;
     outline: none;
     cursor: pointer;
@@ -351,7 +353,7 @@
     color: var(--text);
     padding: 10px 14px;
     border-radius: 12px;
-    font-size: 13.5px;
+    font-size: 16px;
     font-weight: 600;
     outline: none;
   }
@@ -367,7 +369,7 @@
     color: #fff;
     padding: 10px 16px;
     border-radius: 12px;
-    font-size: 13px;
+    font-size: 14.5px;
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
@@ -386,7 +388,7 @@
     color: var(--text-sub);
     padding: 5px 10px;
     border-radius: 8px;
-    font-size: 12px;
+    font-size: 13.5px;
     font-weight: 600;
     cursor: pointer;
   }
@@ -402,7 +404,7 @@
     color: var(--text);
     border-radius: 14px;
     padding: 11px 13px;
-    font-size: 13.5px;
+    font-size: 15px;
     font-weight: 700;
     margin-bottom: 12px;
     line-height: 1.45;
@@ -426,13 +428,13 @@
   }
 
   .kpi-label {
-    font-size: 11px;
+    font-size: 12.5px;
     color: var(--text-sub);
     margin-bottom: 3px;
   }
 
   .kpi-val {
-    font-size: 14px;
+    font-size: 15.5px;
     font-weight: 800;
   }
 
@@ -440,12 +442,12 @@
   .tide-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .tide-item { background: var(--surface-2); border-radius: 13px; padding: 10px 4px; text-align: center; }
   .tide-item.next { outline: 2px solid var(--blue); }
-  .tide-kind { font-size: 11px; font-weight: 800; color: var(--text-sub); margin-bottom: 3px; }
+  .tide-kind { font-size: 12.5px; font-weight: 800; color: var(--text-sub); margin-bottom: 3px; }
   .tide-kind.high { color: var(--blue); }
-  .tide-time { font-size: 15px; font-weight: 800; }
-  .tide-height { font-size: 11px; color: var(--text-sub); margin-top: 2px; }
-  .tide-note { font-size: 11.5px; color: var(--text-sub); margin-top: 9px; line-height: 1.45; }
-  @media (max-width: 380px) { .tide-grid { grid-template-columns: repeat(2, 1fr); } }
+  .tide-time { font-size: 16.5px; font-weight: 800; white-space: nowrap; }
+  .tide-height { font-size: 12.5px; color: var(--text-sub); margin-top: 2px; }
+  .tide-note { font-size: 13px; color: var(--text-sub); margin-top: 9px; line-height: 1.45; }
+  @media (max-width: 430px) { .tide-grid { grid-template-columns: repeat(2, 1fr); } }
 
   .hourly-scroll {
     display: flex;
@@ -462,7 +464,7 @@
   }
 
   .hour-item {
-    min-width: 82px;
+    min-width: 94px;
     background: var(--surface-2);
     border-radius: 15px;
     padding: 12px 10px;
@@ -470,14 +472,14 @@
     flex-shrink: 0;
   }
 
-  .hour-time { font-size: 12.5px; color: var(--text-sub); font-weight: 700; }
-  .hour-icon { font-size: 24px; margin: 5px 0; }
-  .hour-temp { font-size: 16px; font-weight: 800; }
-  .hour-sub { font-size: 12px; color: var(--text-sub); margin-top: 3px; font-weight: 600; }
+  .hour-time { font-size: 14px; color: var(--text-sub); font-weight: 700; }
+  .hour-icon { font-size: 26px; margin: 5px 0; }
+  .hour-temp { font-size: 17.5px; font-weight: 800; white-space: nowrap; }
+  .hour-sub { font-size: 13.5px; color: var(--text-sub); margin-top: 3px; font-weight: 600; }
 
   .foot {
     text-align: center;
-    font-size: 11.5px;
+    font-size: 13px;
     color: var(--text-sub);
     margin-top: 10px;
   }
@@ -599,10 +601,10 @@
       <div class="weather-hero">
         <div>
           <div class="temp-big" id="temp-now">--°</div>
-          <div id="temp-minmax" style="font-size:12.5px;font-weight:700;color:var(--text-sub);margin-top:2px;">최저 --° / 최고 --°</div>
+          <div id="temp-minmax" style="font-size:14px;font-weight:700;color:var(--text-sub);margin-top:2px;">최저 --° / 최고 --°</div>
         </div>
         <div class="weather-meta">
-          <div id="weather-desc" style="font-weight:800;font-size:15px;color:var(--text);">-</div>
+          <div id="weather-desc" style="font-weight:800;font-size:16.5px;color:var(--text);">-</div>
           <div id="feels-like">체감 --° · 습도 --%</div>
           <div id="wind-info">풍향 - · 바람 -m/s</div>
         </div>
@@ -656,7 +658,7 @@
       <button type="button" class="search-btn" onclick="searchSeaLocation()">검색</button>
     </div>
     <div class="search-suggests" id="search-suggests">
-      <span style="font-size:12px;color:var(--text-sub);padding:5px 2px;">자주 찾는 바다:</span>
+      <span style="font-size:13.5px;color:var(--text-sub);padding:5px 2px;">자주 찾는 바다:</span>
       <button type="button" class="suggest-tag" data-sea="gusan" onclick="setSeaLoc('gusan')">마산 구산면</button>
       <button type="button" class="suggest-tag" data-sea="gadeok" onclick="setSeaLoc('gadeok')">가덕도</button>
       <button type="button" class="suggest-tag" data-sea="geoje" onclick="setSeaLoc('geoje')">거제 능포</button>
@@ -815,7 +817,7 @@
           <div class="row-title">${f.dep} → ${f.arr} · ${f.air}</div>
           <div class="row-sub">${f.seat}</div>
         </div>
-        <div style="font-weight:800;font-size:14px;color:var(--blue);">${f.price.toLocaleString()}원~</div>
+        <div style="font-weight:800;font-size:15.5px;color:var(--blue);">${f.price.toLocaleString()}원~</div>
       </div>
     `).join('');
   }
@@ -1120,7 +1122,7 @@
             <div class="row-title">${dayLabel(dt, i)} (${dt.slice(5)}) · ${wmoText(days.weather_code[i])}</div>
             <div class="row-sub">강수확률 ${days.precipitation_probability_max[i] ?? 0}% · 최대풍속 ${maxWind}m/s</div>
           </div>
-          <div style="font-weight:800;font-size:14px;">${Math.round(days.temperature_2m_min[i])}° / ${Math.round(days.temperature_2m_max[i])}°</div>
+          <div style="font-weight:800;font-size:15.5px;">${Math.round(days.temperature_2m_min[i])}° / ${Math.round(days.temperature_2m_max[i])}°</div>
         </div>`;
       }).join('');
       document.getElementById('daily-list').innerHTML = dHtml;
