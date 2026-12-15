@@ -1362,9 +1362,9 @@
           const W = Math.round(dayW * 7), H = 270, padL = 14, padR = 14, padT = 76, padB = 56;
           const vs = cpts.map(q => q.v);
           let vMin = Math.min(...vs), vMax = Math.max(...vs);
-          // 조수간만 차이에 맞춘 자동 스케일: 최소 세로 범위 300cm를 둬서
-          // 차이가 작을 때는 곡선이 늘어지게(완만하게), 차이가 클 때는 그만큼 높게 보이게 한다
-          const MIN_RANGE = 3.0; // 300cm
+          // 조수간만 차이에 맞춘 자동 스케일: 최소 세로 범위 600cm를 둬서
+          // 차이가 작을 때는 곡선이 완전 늘어지게(아주 완만하게), 차이가 클 때는 그만큼 높게 보이게 한다
+          const MIN_RANGE = 6.0; // 600cm
           const dataRange = vMax - vMin;
           if (dataRange < MIN_RANGE) {
             const mid = (vMax + vMin) / 2;
