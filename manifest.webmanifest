@@ -1,7 +1,7 @@
 {
-  "name": "여울이의 제주·바다",
-  "short_name": "여울이 제주·바다",
-  "description": "부산-제주 항공권 최저가 비교 & 실시간 날씨·물때·오늘 뉴스",
+  "name": "여울이의 바다",
+  "short_name": "여울이의 바다",
+  "description": "실시간 날씨·바다 물때·오늘 뉴스",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#ffffff",
