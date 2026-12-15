@@ -554,7 +554,7 @@
   .tide-extrema .cm-high { color:#f87171; font-weight:900; }
   .tide-extrema .cm-low { color:#60a5fa; font-weight:900; }
   .tide-extrema .delta { color:#cbd5e1; font-size:15px; }
-  .tide-chart-wrap { margin-top:8px; background:rgba(255,255,255,.04); border-radius:16px; padding:8px 2px 2px; overflow-x:auto; -webkit-overflow-scrolling:touch; } .tide-chart-inner { min-width:2520px; } .scroll-hint { font-size:13px; color:#aeb6c2; text-align:right; padding:2px 6px 6px; }
+  .tide-chart-wrap { margin-top:8px; background:rgba(255,255,255,.04); border-radius:16px; padding:8px 2px 2px; overflow-x:auto; -webkit-overflow-scrolling:touch; } .tide-chart-inner { min-width:0; } .scroll-hint { font-size:13px; color:#aeb6c2; text-align:right; padding:2px 6px 6px; }
   .tide-chart-wrap svg { width:100%; height:auto; display:block; }
   .sea-detail .tide-note { color:#aeb6c2; }
   .sea-detail .btn { margin-top:12px; }
@@ -1330,10 +1330,15 @@
         const dayEnd = new Date(dayStart.getTime() + 7 * 24 * 3600000);
         const cpts = sm.filter(q => q.t >= dayStart && q.t <= dayEnd);
         if (cpts.length > 2) {
-          const W = 2520, H = 300, padL = 18, padR = 18, padT = 64, padB = 58;
+          const wrapW0 = chartEl.clientWidth || 360;
+          const dayW = Math.max(300, Math.min(400, wrapW0 - 16));
+          const W = Math.round(dayW * 7), H = 270, padL = 14, padR = 14, padT = 76, padB = 56;
           const vs = cpts.map(q => q.v);
           let vMin = Math.min(...vs), vMax = Math.max(...vs);
           if (vMax - vMin < 0.2) { vMax += 0.1; vMin -= 0.1; }
+          // 세로 범위를 넓혀 곡선 높낮이가 과장돼 보이지 않게 완만하게 표시
+          const vPad = (vMax - vMin) * 0.25;
+          vMax += vPad; vMin -= vPad;
           const X = t => padL + (t - dayStart) / (dayEnd - dayStart) * (W - padL - padR);
           const Y = v => padT + (vMax - v) / (vMax - vMin) * (H - padT - padB);
           const path = cpts.map((q, i) => `${i ? 'L' : 'M'}${X(q.t).toFixed(1)},${Y(q.v).toFixed(1)}`).join(' ');
@@ -1342,12 +1347,12 @@
           chartExtrema.forEach(e => {
             const x = X(e.when), y = Y(e.height);
             const col = e.kind === 'high' ? '#ef4444' : '#3b82f6';
-            const labelY = e.kind === 'high' ? y - 34 : y + 30;
-            const timeY = e.kind === 'high' ? y - 14 : y + 52;
+            const labelY = e.kind === 'high' ? Math.max(52, y - 28) : y + 26;
+            const timeY = e.kind === 'high' ? Math.max(72, y - 9) : y + 46;
             const anchor = x < 80 ? 'start' : (x > W - 80 ? 'end' : 'middle');
-            marks += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="${col}" stroke="#fff" stroke-width="3"/>`
-              + `<text x="${x.toFixed(1)}" y="${labelY.toFixed(1)}" fill="${col}" font-size="21" font-weight="900" text-anchor="${anchor}">${cm(e.height)}</text>`
-              + `<text x="${x.toFixed(1)}" y="${timeY.toFixed(1)}" fill="#f8fafc" font-size="19" font-weight="800" text-anchor="${anchor}">${e.kind === 'high' ? '만조' : '간조'} ${fmtTideTime(e.when)}</text>`;
+            marks += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="${col}" stroke="#fff" stroke-width="3"/>`
+              + `<text x="${x.toFixed(1)}" y="${labelY.toFixed(1)}" fill="${col}" font-size="17" font-weight="900" text-anchor="${anchor}">${cm(e.height)}</text>`
+              + `<text x="${x.toFixed(1)}" y="${timeY.toFixed(1)}" fill="#f8fafc" font-size="15" font-weight="800" text-anchor="${anchor}">${e.kind === 'high' ? '만조' : '간조'} ${fmtTideTime(e.when)}</text>`;
           });
           let axis = '';
           for (let hr = 0; hr <= 7 * 24; hr += 6) {
@@ -1356,16 +1361,16 @@
             const isDay = hr % 24 === 0;
             const lab = isDay ? `${t.getMonth() + 1}.${String(t.getDate()).padStart(2, '0')} (${'일월화수목금토'[t.getDay()]})` : String(hr % 24).padStart(2, '0') + '시';
             axis += `<line x1="${x.toFixed(1)}" y1="${padT - 10}" x2="${x.toFixed(1)}" y2="${H - padB + 8}" stroke="rgba(255,255,255,${isDay ? '.35' : '.12'})"/>`
-              + `<text x="${x.toFixed(1)}" y="${H - 12}" fill="${isDay ? '#fde68a' : '#cbd5e1'}" font-size="${isDay ? 18 : 15}" font-weight="${isDay ? 900 : 700}" text-anchor="middle">${lab}</text>`;
+              + `<text x="${(isDay ? x + 4 : x).toFixed(1)}" y="${H - 12}" fill="${isDay ? '#fde68a' : '#cbd5e1'}" font-size="${isDay ? 16 : 14}" font-weight="${isDay ? 900 : 700}" text-anchor="${isDay ? 'start' : 'middle'}">${lab}</text>`;
           }
           const nowX = X(now);
-          const nowMark = `<line x1="${nowX.toFixed(1)}" y1="34" x2="${nowX.toFixed(1)}" y2="${H - padB + 8}" stroke="#38bdf8" stroke-width="3"/>`
-            + `<rect x="${(nowX - 52).toFixed(1)}" y="2" width="104" height="30" rx="15" fill="#0284c7"/>`
-            + `<text x="${nowX.toFixed(1)}" y="24" fill="#fff" font-size="17" font-weight="900" text-anchor="middle">지금 ${fmtTideTime(now)}</text>`;
-          chartEl.innerHTML = `<div class="tide-chart-inner"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="조위 곡선 그래프">${axis}<path d="${path}" fill="none" stroke="#e5e7eb" stroke-width="3.5" stroke-linejoin="round"/>${marks}${nowMark}</svg></div>`;
-          // 현재 시간이 보이도록 스크롤 위치 맞춤
-          const wrapW = chartEl.clientWidth || 360;
-          chartEl.scrollLeft = Math.max(0, nowX - wrapW / 2);
+          const badgeX = Math.max(50, Math.min(W - 50, nowX));
+          const nowMark = `<line x1="${nowX.toFixed(1)}" y1="36" x2="${nowX.toFixed(1)}" y2="${H - padB + 8}" stroke="#38bdf8" stroke-width="3"/>`
+            + `<rect x="${(badgeX - 50).toFixed(1)}" y="2" width="100" height="30" rx="15" fill="#0284c7"/>`
+            + `<text x="${badgeX.toFixed(1)}" y="24" fill="#fff" font-size="16" font-weight="900" text-anchor="middle">지금 ${fmtTideTime(now)}</text>`;
+          chartEl.innerHTML = `<div class="tide-chart-inner" style="width:${W}px"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="조위 곡선 그래프">${axis}<path d="${path}" fill="none" stroke="#e5e7eb" stroke-width="3" stroke-linejoin="round"/>${marks}${nowMark}</svg></div>`;
+          // 오늘 하루가 한 화면에 보이도록 처음 위치로
+          chartEl.scrollLeft = 0;
         }
       }
       if (homeListEl) {
