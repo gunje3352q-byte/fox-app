@@ -626,6 +626,7 @@
         <button type="button" class="pill" data-news="사회" onclick="setNewsTopic('사회')">사회</button>
         <button type="button" class="pill" data-news="날씨" onclick="setNewsTopic('날씨')">날씨</button>
         <button type="button" class="pill" data-news="스포츠" onclick="setNewsTopic('스포츠')">스포츠</button>
+        <button type="button" class="pill" data-news="연예" onclick="setNewsTopic('연예')">연예</button>
         <button type="button" class="pill" data-news="김해 경남" onclick="setNewsTopic('김해 경남')">김해·경남</button>
       </div>
       <div id="news-list"><p class="row-sub">뉴스를 불러오는 중이에요…</p></div>
@@ -1558,6 +1559,7 @@
       '사회':     { rss: 'https://www.yna.co.kr/rss/society.xml', source: '연합뉴스' },
       '날씨':     { rss: 'https://www.yonhapnewstv.co.kr/category/news/weather/feed/', source: '연합뉴스TV' },
       '스포츠':   { rss: 'https://www.yna.co.kr/rss/sports.xml', source: '연합뉴스' },
+      '연예':     { rss: 'https://www.yna.co.kr/rss/entertainment.xml', source: '연합뉴스' },
       '김해 경남': { rss: 'https://www.gimhaenews.co.kr/rss/allArticle.xml', source: '김해뉴스',
                     fallback: 'https://www.yna.co.kr/rss/local.xml', fallbackSource: '연합뉴스' }
     };
