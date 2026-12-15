@@ -480,7 +480,7 @@
   .sub { font-size: 14.5px; }
   header .pill-btn { position: absolute; right: 0; top: 0; }
   .home-greet { text-align: center; font-size: 15px; color: var(--text-sub); margin: 14px 0 22px; }
-  .home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .home-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 12px; }
   .home-card { border: 0; background: var(--surface); border-radius: 20px; padding: 22px 18px; text-align: left; cursor: pointer; font-family: inherit; min-height: 132px; display: flex; flex-direction: column; justify-content: space-between; }
   .home-card:active { transform: scale(.98); }
   .home-card .hc-icon { font-size: 30px; }
@@ -511,6 +511,17 @@
   .fav-card:active { transform: scale(.98); }
   .fav-pin { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; background: #2563eb; color: #fff; display: grid; place-items: center; font-size: 14px; }
   .fav-card span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .home-tide { margin-top: 14px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35); border-radius: 16px; padding: 12px; }
+  .home-tide-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .home-tide-region { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .home-tide-next { font-size: 13px; font-weight: 700; opacity: .95; white-space: nowrap; }
+  .home-tide-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+  .home-tide-item { background: rgba(255,255,255,.92); color: var(--text); border-radius: 12px; padding: 8px 2px; text-align: center; min-width: 0; }
+  .home-tide-item.next { outline: 3px solid #fbbf24; }
+  .home-tide-item .tide-time { font-size: 16px; }
+  .home-tide-msg { font-size: 14px; opacity: .92; margin-top: 8px; }
+  @media (max-width: 430px) { .home-tide-grid { grid-template-columns: repeat(2, 1fr); } }
   .home-wide > span:last-child { display: flex; flex-direction: column; align-items: flex-start; }
   .news-item { display:block; text-decoration:none; padding:13px 2px; border-bottom:1px solid var(--border); }
   .news-item:last-child { border-bottom:0; }
@@ -541,6 +552,14 @@
         <span class="tide-moon" id="tide-moon">🌙</span>
       </div>
       <div class="tide-box-date" id="tide-box-date">불러오는 중…</div>
+      <div class="home-tide">
+        <div class="home-tide-head">
+          <span class="home-tide-region" id="home-tide-region">물때표 불러오는 중…</span>
+          <span class="home-tide-next" id="home-tide-next"></span>
+        </div>
+        <div class="home-tide-grid" id="home-tide-list"></div>
+        <div class="home-tide-msg" id="home-tide-msg"></div>
+      </div>
       <div class="tide-search">
         <span>🔍</span>
         <input type="text" id="home-sea-search" placeholder="바다 포인트를 검색해 보세요!" onkeydown="if(event.key==='Enter') homeSeaSearch()">
@@ -554,10 +573,6 @@
       </div>
     </div>
     <div class="home-grid">
-      <button type="button" class="home-card" onclick="switchTab('weather')">
-        <span class="hc-icon">🌤️</span>
-        <span><span class="hc-title">오늘 날씨</span><div class="hc-sub">김해·제주 실시간 날씨</div></span>
-      </button>
       <button type="button" class="home-card" onclick="switchTab('sea')">
         <span class="hc-icon">🌊</span>
         <span><span class="hc-title">바다 물때</span><div class="hc-sub">만조·간조와 파고</div></span>
@@ -1170,6 +1185,14 @@
     const summaryEl = document.getElementById('tide-summary');
     const listEl = document.getElementById('tide-list');
     titleEl.textContent = `오늘 물때 · ${loc.name}`;
+    const homeRegionEl = document.getElementById('home-tide-region');
+    const homeNextEl = document.getElementById('home-tide-next');
+    const homeListEl = document.getElementById('home-tide-list');
+    const homeMsgEl = document.getElementById('home-tide-msg');
+    if (homeRegionEl) homeRegionEl.textContent = `${loc.name} 물때표`;
+    if (homeNextEl) homeNextEl.textContent = '';
+    if (homeListEl) homeListEl.innerHTML = '';
+    if (homeMsgEl) homeMsgEl.textContent = '만조·간조 시간을 계산하는 중...';
     statusEl.textContent = '불러오는 중';
     summaryEl.textContent = '만조·간조 시간을 계산하는 중...';
     listEl.innerHTML = '';
@@ -1247,11 +1270,31 @@
           <div class="tide-height">${cm(e.height)}</div>
         </div>`).join('');
       statusEl.textContent = '예측 참고용';
+      if (homeListEl) {
+        homeListEl.innerHTML = todays.map(e => `
+        <div class="home-tide-item${next && e.when.getTime() === next.when.getTime() ? ' next' : ''}">
+          <div class="tide-kind ${e.kind}">${e.kind === 'high' ? '▲ 만조' : '▼ 간조'}</div>
+          <div class="tide-time">${fmtTideTime(e.when)}</div>
+          <div class="tide-height">${cm(e.height)}</div>
+        </div>`).join('');
+      }
+      if (homeNextEl && next) {
+        const mins = Math.round((next.when - now) / 60000);
+        const remain = mins >= 60 ? `${Math.floor(mins / 60)}시간 ${mins % 60}분` : `${mins}분`;
+        homeNextEl.textContent = `다음 ${next.kind === 'high' ? '만조' : '간조'} ${fmtTideTime(next.when)} (${remain} 뒤)`;
+      }
+      if (homeMsgEl) homeMsgEl.textContent = summary || '';
     } catch (e) {
       if (seq !== tideReqSeq) return;
       statusEl.textContent = '정보 없음';
       summaryEl.textContent = '이 지역 물때를 불러오지 못했어요. 위 바다타임 버튼에서 확인해 주세요.';
       listEl.innerHTML = '';
+      const homeMsgEl2 = document.getElementById('home-tide-msg');
+      const homeListEl2 = document.getElementById('home-tide-list');
+      const homeNextEl2 = document.getElementById('home-tide-next');
+      if (homeMsgEl2) homeMsgEl2.textContent = '물때표를 불러오지 못했어요. 바다 화면에서 확인해 주세요.';
+      if (homeListEl2) homeListEl2.innerHTML = '';
+      if (homeNextEl2) homeNextEl2.textContent = '';
     }
   }
 
