@@ -547,14 +547,10 @@
   .sea-table .now-col { background:rgba(59,130,246,.28) !important; }
   .wind-arrow { display:inline-block; font-size:18px; line-height:1; }
   .sun-row { display:flex; justify-content:flex-end; gap:22px; font-size:17px; font-weight:700; padding:12px 4px 4px; }
-  .tide-detail-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding:14px 4px 6px; border-top:1px solid rgba(255,255,255,.1); margin-top:10px; }
-  .tide-mul { font-size:28px; font-weight:800; color:#fde68a; white-space:nowrap; }
+  .tide-detail-head { padding:14px 4px 6px; border-top:1px solid rgba(255,255,255,.1); margin-top:10px; }
+  .tide-mul { font-size:34px; font-weight:900; color:#fde68a; white-space:nowrap; }
   .tide-mul small { font-size:15px; color:#e5e7eb; font-weight:600; }
-  .tide-extrema { text-align:right; font-size:17px; font-weight:700; line-height:1.55; max-height:300px; overflow-y:auto; padding-right:4px; } .tide-extrema .day-head { color:#fde68a; font-weight:900; margin-top:8px; }
-  .tide-extrema .cm-high { color:#f87171; font-weight:900; }
-  .tide-extrema .cm-low { color:#60a5fa; font-weight:900; }
-  .tide-extrema .delta { color:#cbd5e1; font-size:15px; }
-  .tide-chart-wrap { margin-top:8px; background:rgba(255,255,255,.04); border-radius:16px; padding:8px 2px 2px; overflow-x:auto; -webkit-overflow-scrolling:touch; } .tide-chart-inner { min-width:0; } .scroll-hint { font-size:13px; color:#aeb6c2; text-align:right; padding:2px 6px 6px; }
+  .tide-chart-wrap { margin-top:8px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); border-radius:16px; padding:10px 4px 4px; overflow-x:auto; -webkit-overflow-scrolling:touch; } .tide-chart-inner { min-width:0; } .scroll-hint { font-size:14px; font-weight:700; color:#cbd5e1; text-align:right; padding:2px 6px 6px; }
   .tide-chart-wrap svg { width:100%; height:auto; display:block; }
   .sea-detail .tide-note { color:#aeb6c2; }
   .sea-detail .btn { margin-top:12px; }
@@ -822,7 +818,6 @@
           <div style="font-size:14px;color:#aeb6c2;" id="tide-title">오늘 물때</div>
           <span class="badge" id="tide-status">불러오는 중</span>
         </div>
-        <div class="tide-extrema" id="tide-extrema-list"></div>
       </div>
       <div class="summary-box" id="tide-summary" style="margin-bottom:10px;">만조·간조 시간을 계산하는 중...</div>
       <div class="scroll-hint">← 옆으로 넘기면 일주일 물때가 보여요 →</div><div class="tide-chart-wrap" id="tide-chart"></div>
@@ -1334,25 +1329,10 @@
           <div class="tide-height">${cm(e.height)}</div>
         </div>`).join('');
       statusEl.textContent = '예측 참고용';
-      // 상세 화면: 물때 표기 + 만조/간조 목록(증감 포함)
+      // 상세 화면: 물때 표기 (날짜별 간조/만조 목록은 그래프로 대체)
       const lunar = lunarToday();
       const mulEl = document.getElementById('tide-mul');
       if (mulEl && lunar) mulEl.innerHTML = `${moonEmoji(lunar.day)} ${mulTtae(lunar.day, false)} <small>(8물때식)</small>`;
-      const extEl = document.getElementById('tide-extrema-list');
-      if (extEl) {
-        const weekExtrema = extrema.filter(e => e.when >= new Date(now.getFullYear(), now.getMonth(), now.getDate()) && e.when < new Date(now.getFullYear(), now.getMonth(), now.getDate() + 7));
-        let lastDay = '';
-        extEl.innerHTML = weekExtrema.map(e => {
-          const dayKey = fmtDate(e.when);
-          const head = dayKey !== lastDay ? `<div class="day-head">${e.when.getMonth() + 1}.${String(e.when.getDate()).padStart(2, '0')} (${'일월화수목금토'[e.when.getDay()]})</div>` : '';
-          lastDay = dayKey;
-          const idx = extrema.indexOf(e);
-          const prevE = idx > 0 ? extrema[idx - 1] : null;
-          const delta = prevE ? Math.round((e.height - prevE.height) * 100) : null;
-          const dTxt = delta != null ? ` <span class="delta">(${delta >= 0 ? '+' : ''}${delta})</span>` : '';
-          return head + `<div>${e.kind === 'high' ? '▲ 만조' : '▼ 간조'} ${fmtTideTime(e.when)}${dTxt} <span class="${e.kind === 'high' ? 'cm-high' : 'cm-low'}">${cm(e.height)}</span></div>`;
-        }).join('');
-      }
       // 조위 곡선 그래프 (오늘 0시 ~ 내일 24시, 옆으로 스크롤)
       const chartEl = document.getElementById('tide-chart');
       if (chartEl) {
@@ -1367,10 +1347,11 @@
           let vMin = Math.min(...vs), vMax = Math.max(...vs);
           const dataRange = vMax - vMin;
           // 그래프 높이 자체를 조수간만 차이에 따라 조절:
-          // 차이 작아도 약 360px로 높낮이가 확 보이게, 차이 6m 이상이면 약 480px로 더 크게
+          // 오른쪽 목록을 없앤 만큼 그래프를 더 크게: 차이 작아도 약 410px,
+          // 차이 6m 이상이면 약 540px로 높낮이가 확 보이게
           const heightRatio = Math.max(0, Math.min(1, (dataRange - 1.0) / (6.0 - 1.0)));
-          const H = Math.round(360 + heightRatio * (480 - 360));
-          const padT = 76, padB = 88;
+          const H = Math.round(410 + heightRatio * (540 - 410));
+          const padT = 82, padB = 94;
           // 세로 스케일: 최소 범위 70cm만 둬서 작은 차이 지역도
           // 만조·간조 높낮이가 확 차이 나게 오르내리고,
           // 큰 차이는 실제 범위대로 크게 보이게 한다
@@ -1391,12 +1372,12 @@
           chartExtrema.forEach(e => {
             const x = X(e.when), y = Y(e.height);
             const col = e.kind === 'high' ? '#ef4444' : '#3b82f6';
-            const labelY = e.kind === 'high' ? Math.max(54, y - 30) : Math.min(H - 80, y + 28);
-            const timeY = e.kind === 'high' ? Math.max(74, y - 10) : Math.min(H - 60, y + 48);
+            const labelY = e.kind === 'high' ? Math.max(58, y - 34) : Math.min(H - 86, y + 32);
+            const timeY = e.kind === 'high' ? Math.max(80, y - 12) : Math.min(H - 64, y + 54);
             const anchor = x < 55 ? 'start' : (x > W - 55 ? 'end' : 'middle');
             marks += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="${col}" stroke="#fff" stroke-width="3"/>`
-              + `<text x="${x.toFixed(1)}" y="${labelY.toFixed(1)}" fill="${col}" font-size="17" font-weight="900" text-anchor="${anchor}">${cm(e.height)}</text>`
-              + `<text x="${x.toFixed(1)}" y="${timeY.toFixed(1)}" fill="#f8fafc" font-size="15" font-weight="800" text-anchor="${anchor}">${e.kind === 'high' ? '만조' : '간조'} ${fmtTideTime(e.when)}</text>`;
+              + `<text x="${x.toFixed(1)}" y="${labelY.toFixed(1)}" fill="${col}" font-size="19" font-weight="900" text-anchor="${anchor}">${cm(e.height)}</text>`
+              + `<text x="${x.toFixed(1)}" y="${timeY.toFixed(1)}" fill="#f8fafc" font-size="17" font-weight="800" text-anchor="${anchor}">${e.kind === 'high' ? '만조' : '간조'} ${fmtTideTime(e.when)}</text>`;
           });
           let axis = '';
           for (let hr = 0; hr <= 7 * 24; hr += 6) {
@@ -1413,7 +1394,7 @@
             const dayX = dayAnchor === 'end' ? x - 2 : x + 2;
             // 시간 글자는 윗줄, 날짜·물때 글자는 아랫줄에 둬서 서로 겹치지 않게 한다
             axis += `<line x1="${x.toFixed(1)}" y1="${padT - 10}" x2="${x.toFixed(1)}" y2="${H - padB + 8}" stroke="rgba(255,255,255,${isDay ? '.35' : '.12'})"/>`
-              + `<text x="${(isDay ? dayX : x).toFixed(1)}" y="${isDay ? H - 12 : H - 36}" fill="${isDay ? '#fde68a' : '#cbd5e1'}" font-size="${isDay ? 15 : 13}" font-weight="${isDay ? 900 : 700}" text-anchor="${isDay ? dayAnchor : 'middle'}">${lab}</text>`;
+              + `<text x="${(isDay ? dayX : x).toFixed(1)}" y="${isDay ? H - 12 : H - 36}" fill="${isDay ? '#fde68a' : '#cbd5e1'}" font-size="${isDay ? 17 : 14}" font-weight="${isDay ? 900 : 700}" text-anchor="${isDay ? dayAnchor : 'middle'}">${lab}</text>`;
           }
           const nowX = X(now);
           const badgeX = Math.max(50, Math.min(W - 50, nowX));
@@ -1445,7 +1426,6 @@
       summaryEl.textContent = '이 지역 물때를 불러오지 못했어요. 위 바다타임 버튼에서 확인해 주세요.';
       listEl.innerHTML = '';
       const chartEl2 = document.getElementById('tide-chart'); if (chartEl2) chartEl2.innerHTML = '<p style="text-align:center;color:#aeb6c2;padding:16px;">조위 그래프를 불러오지 못했어요.</p>';
-      const extEl2 = document.getElementById('tide-extrema-list'); if (extEl2) extEl2.innerHTML = '';
       const homeMsgEl2 = document.getElementById('home-tide-msg');
       const homeListEl2 = document.getElementById('home-tide-list');
       const homeNextEl2 = document.getElementById('home-tide-next');
