@@ -523,13 +523,138 @@
   .home-tide-item .tide-time { font-size: 16px; }
   .home-tide-msg { font-size: 14px; opacity: .92; margin-top: 8px; }
   @media (max-width: 430px) { .home-tide-grid { grid-template-columns: repeat(2, 1fr); } }
-  .news-item { display:block; text-decoration:none; padding:13px 2px; border-bottom:1px solid var(--border); }
-  .news-item:last-child { border-bottom:0; }
-  .news-title { font-size:16px; font-weight:700; color:var(--text); line-height:1.45; }
-  .news-meta { font-size:12.5px; color:var(--text-sub); margin-top:4px; }
+  /* 뉴스: 피드 카드 스타일 */
+  #panel-news {
+    background:#050607;
+    color:#f8fafc;
+    border-radius:28px;
+    padding:18px 14px 6px;
+    margin:0 -4px 12px;
+    box-shadow:0 18px 45px rgba(15,23,42,.22);
+  }
+  #panel-news .card {
+    background:transparent;
+    border:0;
+    border-radius:0;
+    padding:0;
+    margin-bottom:18px;
+  }
+  #panel-news .card-head { padding:2px 4px 0; margin-bottom:14px; }
+  #panel-news .card-title { color:#fff; font-size:24px; font-weight:900; letter-spacing:-.4px; }
+  #panel-news .badge { background:rgba(59,130,246,.18); color:#93c5fd; }
+  #panel-news .pills {
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    padding:2px 2px 8px;
+    margin-bottom:8px;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+  }
+  #panel-news .pills::-webkit-scrollbar { display:none; }
+  #panel-news .pill {
+    flex:0 0 auto;
+    background:#171a1f;
+    border:1px solid rgba(255,255,255,.10);
+    color:#d1d5db;
+    padding:9px 14px;
+    font-size:14.5px;
+    font-weight:750;
+  }
+  #panel-news .pill.active { background:#2563eb; color:#fff; border-color:transparent; }
+  #news-list { display:grid; gap:12px; }
+  .news-item {
+    display:block;
+    text-decoration:none;
+    background:linear-gradient(180deg,#171a20,#12151a);
+    border:1px solid rgba(255,255,255,.09);
+    border-radius:22px;
+    padding:18px;
+    color:#f8fafc;
+    overflow:hidden;
+  }
+  .news-item:active { transform:scale(.99); }
+  .news-card-top { display:flex; align-items:flex-start; gap:12px; }
+  .news-icon {
+    flex:0 0 auto;
+    width:42px;
+    height:42px;
+    display:grid;
+    place-items:center;
+    border-radius:14px;
+    background:rgba(255,255,255,.08);
+    font-size:23px;
+    line-height:1;
+  }
+  .news-title {
+    min-width:0;
+    font-size:20px;
+    font-weight:850;
+    color:#fff;
+    line-height:1.38;
+    letter-spacing:-.25px;
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+  }
+  .news-desc {
+    margin:12px 0 0;
+    color:#d6dae1;
+    font-size:15.5px;
+    line-height:1.58;
+    display:-webkit-box;
+    -webkit-line-clamp:3;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+  }
+  .news-thumb {
+    display:block;
+    width:100%;
+    aspect-ratio:16/9;
+    object-fit:cover;
+    border-radius:16px;
+    margin-top:14px;
+    background:#23272f;
+  }
+  .news-meta {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-top:14px;
+    padding-top:12px;
+    border-top:1px solid rgba(255,255,255,.08);
+    font-size:12.5px;
+    color:#9ca3af;
+  }
+  .news-source { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .news-read { flex:0 0 auto; color:#60a5fa; font-size:13.5px; font-weight:800; }
+  .news-state {
+    background:#14171c;
+    border:1px solid rgba(255,255,255,.09);
+    border-radius:18px;
+    padding:18px;
+    color:#cbd5e1;
+    font-size:15px;
+  }
+  #panel-news .row-sub { color:#9ca3af; }
   .news-links { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  .news-link { display:block; text-decoration:none; background:var(--surface); border-radius:16px; padding:16px; color:var(--text); font-weight:800; font-size:16px; }
-  .news-link small { display:block; font-weight:500; color:var(--text-sub); font-size:12.5px; margin-top:3px; }
+  .news-link {
+    display:block;
+    text-decoration:none;
+    background:#171a20;
+    border:1px solid rgba(255,255,255,.09);
+    border-radius:18px;
+    padding:16px;
+    color:#fff;
+    font-weight:850;
+    font-size:16px;
+  }
+  .news-link small { display:block; font-weight:500; color:#9ca3af; font-size:12.5px; margin-top:3px; }
+  @media (max-width:430px) {
+    #panel-news { border-radius:24px; padding:16px 10px 4px; }
+    .news-item { padding:16px; border-radius:20px; }
+    .news-title { font-size:19px; }
+    .news-icon { width:38px; height:38px; border-radius:12px; font-size:21px; }
+  }
 
   /* 바다 지역 상세 (어신 스타일) */
   .sea-detail { background:#20242b; color:#f8fafc; border-radius:24px; padding:18px 14px; margin-top:12px; }
@@ -629,7 +754,7 @@
         <button type="button" class="pill" data-news="연예" onclick="setNewsTopic('연예')">연예</button>
         <button type="button" class="pill" data-news="김해 경남" onclick="setNewsTopic('김해 경남')">김해·경남</button>
       </div>
-      <div id="news-list"><p class="row-sub">뉴스를 불러오는 중이에요…</p></div>
+      <div id="news-list"><p class="news-state">뉴스를 불러오는 중이에요…</p></div>
       <p class="row-sub" style="margin-top:8px;">제목을 누르면 기사로 이동해요. 헤드라인이 안 뜨면 아래 뉴스 사이트에서 바로 보세요.</p>
     </article>
 
@@ -1543,6 +1668,28 @@
     return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   }
 
+  function cleanNewsText(value, maxLen) {
+    if (!value) return '';
+    const doc = new DOMParser().parseFromString(String(value), 'text/html');
+    let text = (doc.body.textContent || '').replace(/\s+/g, ' ').trim();
+    text = text.replace(/^(연합뉴스|연합뉴스TV|김해뉴스)\s*[=|·-]\s*/, '');
+    if (maxLen && text.length > maxLen) text = text.slice(0, maxLen).trim() + '…';
+    return text;
+  }
+
+  function newsImageFromHtml(value) {
+    if (!value) return '';
+    const doc = new DOMParser().parseFromString(String(value), 'text/html');
+    return doc.querySelector('img')?.getAttribute('src') || '';
+  }
+
+  function safeNewsImage(url) {
+    try {
+      const u = new URL(String(url || ''), location.href);
+      return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : '';
+    } catch (e) { return ''; }
+  }
+
   function setNewsTopic(topic) {
     curNewsTopic = topic;
     document.querySelectorAll('[data-news]').forEach(b => b.classList.toggle('active', b.dataset.news === topic));
@@ -1571,12 +1718,21 @@
 
   function parseRssItems(xmlText) {
     const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
-    return Array.from(doc.querySelectorAll('item')).slice(0, 15).map(item => ({
-      title: item.querySelector('title')?.textContent || '',
-      link: item.querySelector('link')?.textContent || '#',
-      source: item.querySelector('source')?.textContent || '',
-      pub: item.querySelector('pubDate')?.textContent || ''
-    })).filter(it => it.title);
+    return Array.from(doc.querySelectorAll('item')).slice(0, 15).map(item => {
+      const descRaw = item.querySelector('description')?.textContent || '';
+      const media = item.getElementsByTagName('media:content')[0]?.getAttribute('url')
+        || item.getElementsByTagName('media:thumbnail')[0]?.getAttribute('url')
+        || item.querySelector('enclosure')?.getAttribute('url')
+        || newsImageFromHtml(descRaw);
+      return {
+        title: cleanNewsText(item.querySelector('title')?.textContent || ''),
+        link: item.querySelector('link')?.textContent || '#',
+        source: item.querySelector('source')?.textContent || '',
+        pub: item.querySelector('pubDate')?.textContent || '',
+        desc: cleanNewsText(descRaw, 180),
+        image: safeNewsImage(media)
+      };
+    }).filter(it => it.title);
   }
 
   async function loadNews(force) {
@@ -1589,7 +1745,7 @@
       newsLoaded = true;
       return;
     }
-    listEl.innerHTML = '<p class="row-sub">뉴스를 불러오는 중이에요…</p>';
+    listEl.innerHTML = '<p class="news-state">뉴스를 불러오는 중이에요…</p>';
     if (statusEl) statusEl.textContent = '불러오는 중';
     const topic = curNewsTopic;
     // 구글 뉴스 검색 RSS는 변환 서비스에서 자주 막혀서, 분야별 언론사 RSS를 쓴다
@@ -1622,7 +1778,16 @@
         let source = it.author || sourceName || '';
         const m = title.match(/^(.*) - ([^-]+)$/);
         if (!it.author && !sourceName && m) { title = m[1]; source = m[2].trim(); }
-        return { title, link: it.link || '#', source, pub: it.pubDate || '' };
+        const descRaw = it.description || it.content || '';
+        const image = it.thumbnail || it.enclosure?.link || newsImageFromHtml(descRaw);
+        return {
+          title: cleanNewsText(title),
+          link: it.link || '#',
+          source,
+          pub: it.pubDate || '',
+          desc: cleanNewsText(descRaw, 180),
+          image: safeNewsImage(image)
+        };
       }).filter(it => it.title);
     };
     const viaAllorigins = (rssUrl, sourceName) => async () => {
@@ -1644,13 +1809,26 @@
     }
     if (topic !== curNewsTopic) return;
     if (!items || !items.length) {
-      listEl.innerHTML = '<p class="row-sub">헤드라인을 불러오지 못했어요. 아래 뉴스 사이트 바로가기를 이용해 주세요.</p>';
+      listEl.innerHTML = '<p class="news-state">헤드라인을 불러오지 못했어요. 아래 뉴스 사이트 바로가기를 이용해 주세요.</p>';
       if (statusEl) statusEl.textContent = '연결 실패';
       return;
     }
+    const topicIcons = {
+      'top': '📰', '정치': '🏛️', '경제': '💹', '사회': '👥',
+      '날씨': '🌦️', '스포츠': '⚽', '연예': '🎬', '김해 경남': '📍'
+    };
+    const icon = topicIcons[topic] || '📰';
     const html = items.map(it => {
       const meta = [it.source, newsWhen(it.pub)].filter(Boolean).join(' · ');
-      return `<a class="news-item" href="${escHtml(it.link)}" target="_blank" rel="noopener"><div class="news-title">${escHtml(it.title)}</div>${meta ? `<div class="news-meta">${escHtml(meta)}</div>` : ''}</a>`;
+      const desc = it.desc && it.desc !== it.title
+        ? `<p class="news-desc">${escHtml(it.desc)}</p>` : '';
+      const image = it.image
+        ? `<img class="news-thumb" src="${escHtml(it.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : '';
+      return `<a class="news-item" href="${escHtml(it.link)}" target="_blank" rel="noopener">`
+        + `<div class="news-card-top"><span class="news-icon" aria-hidden="true">${icon}</span>`
+        + `<div class="news-title">${escHtml(it.title)}</div></div>`
+        + desc + image
+        + `<div class="news-meta"><span class="news-source">${escHtml(meta)}</span><span class="news-read">기사 보기 →</span></div></a>`;
     }).join('');
     listEl.innerHTML = html;
     newsCache[topic] = { at: Date.now(), html };
