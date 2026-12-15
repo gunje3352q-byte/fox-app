@@ -1359,13 +1359,18 @@
         if (cpts.length > 2) {
           const wrapW0 = chartEl.clientWidth || 360;
           const dayW = Math.max(300, Math.min(400, wrapW0 - 16));
-          const W = Math.round(dayW * 7), H = 270, padL = 14, padR = 14, padT = 76, padB = 56;
+          const W = Math.round(dayW * 7), padL = 14, padR = 14;
           const vs = cpts.map(q => q.v);
           let vMin = Math.min(...vs), vMax = Math.max(...vs);
-          // 조수간만 차이에 맞춘 자동 스케일: 최소 세로 범위 600cm를 둬서
-          // 차이가 작을 때는 곡선이 완전 늘어지게(아주 완만하게), 차이가 클 때는 그만큼 높게 보이게 한다
-          const MIN_RANGE = 6.0; // 600cm
           const dataRange = vMax - vMin;
+          // 그래프 높이 자체를 조수간만 차이에 따라 조절:
+          // 차이 1m 이하면 낮게(약 180px) 늘어지게, 차이 6m 이상이면 높게(약 420px) 크게
+          const heightRatio = Math.max(0, Math.min(1, (dataRange - 1.0) / (6.0 - 1.0)));
+          const H = Math.round(180 + heightRatio * (420 - 180));
+          const padT = H < 240 ? 64 : 76, padB = H < 240 ? 48 : 56;
+          // 세로 스케일: 최소 범위 300cm를 둬서 작은 차이는 완만하게,
+          // 큰 차이는 실제 범위대로 크게 보이게 한다
+          const MIN_RANGE = 3.0; // 300cm
           if (dataRange < MIN_RANGE) {
             const mid = (vMax + vMin) / 2;
             vMax = mid + MIN_RANGE / 2;
@@ -1382,8 +1387,8 @@
           chartExtrema.forEach(e => {
             const x = X(e.when), y = Y(e.height);
             const col = e.kind === 'high' ? '#ef4444' : '#3b82f6';
-            const labelY = e.kind === 'high' ? Math.max(52, y - 28) : y + 26;
-            const timeY = e.kind === 'high' ? Math.max(72, y - 9) : y + 46;
+            const labelY = e.kind === 'high' ? Math.max(52, y - 28) : Math.min(H - 38, y + 26);
+            const timeY = e.kind === 'high' ? Math.max(72, y - 9) : Math.min(H - 18, y + 46);
             const anchor = x < 80 ? 'start' : (x > W - 80 ? 'end' : 'middle');
             marks += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="${col}" stroke="#fff" stroke-width="3"/>`
               + `<text x="${x.toFixed(1)}" y="${labelY.toFixed(1)}" fill="${col}" font-size="17" font-weight="900" text-anchor="${anchor}">${cm(e.height)}</text>`
