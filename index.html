@@ -1081,7 +1081,12 @@
     document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
     document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + name));
     document.getElementById('back-btn').hidden = name === 'home';
-    if (name === 'news') loadNews();
+    if (name === 'news') {
+      loadNews();
+      startNewsAutoRefresh();
+    } else {
+      stopNewsAutoRefresh();
+    }
     window.scrollTo({ top: 0 });
   }
 
@@ -1663,6 +1668,26 @@
   let curNewsTopic = 'top';
   let newsLoaded = false;
   let newsCache = {};
+  let newsAutoTimer = null;
+
+  function stopNewsAutoRefresh() {
+    if (newsAutoTimer) {
+      clearInterval(newsAutoTimer);
+      newsAutoTimer = null;
+    }
+  }
+
+  function startNewsAutoRefresh() {
+    stopNewsAutoRefresh();
+    newsAutoTimer = setInterval(() => {
+      const panel = document.getElementById('panel-news');
+      if (!panel || !panel.classList.contains('active')) {
+        stopNewsAutoRefresh();
+        return;
+      }
+      loadNews(true, true);
+    }, 10 * 60 * 1000);
+  }
 
   function escHtml(s) {
     return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1694,6 +1719,8 @@
     curNewsTopic = topic;
     document.querySelectorAll('[data-news]').forEach(b => b.classList.toggle('active', b.dataset.news === topic));
     loadNews();
+    const panel = document.getElementById('panel-news');
+    if (panel && panel.classList.contains('active')) startNewsAutoRefresh();
   }
 
   async function fetchWithTimeout(url, ms) {
@@ -1735,7 +1762,7 @@
     }).filter(it => it.title);
   }
 
-  async function loadNews(force) {
+  async function loadNews(force, silent) {
     const listEl = document.getElementById('news-list');
     const statusEl = document.getElementById('news-status');
     if (!listEl) return;
@@ -1745,8 +1772,10 @@
       newsLoaded = true;
       return;
     }
-    listEl.innerHTML = '<p class="news-state">뉴스를 불러오는 중이에요…</p>';
-    if (statusEl) statusEl.textContent = '불러오는 중';
+    if (!silent || !cached) {
+      listEl.innerHTML = '<p class="news-state">뉴스를 불러오는 중이에요…</p>';
+      if (statusEl) statusEl.textContent = '불러오는 중';
+    }
     const topic = curNewsTopic;
     // 구글 뉴스 검색 RSS는 변환 서비스에서 자주 막혀서, 분야별 언론사 RSS를 쓴다
     const NEWS_FEEDS = {
@@ -1809,6 +1838,10 @@
     }
     if (topic !== curNewsTopic) return;
     if (!items || !items.length) {
+      if (silent && newsCache[topic]) {
+        if (statusEl) statusEl.textContent = '최신 헤드라인';
+        return;
+      }
       listEl.innerHTML = '<p class="news-state">헤드라인을 불러오지 못했어요. 아래 뉴스 사이트 바로가기를 이용해 주세요.</p>';
       if (statusEl) statusEl.textContent = '연결 실패';
       return;
