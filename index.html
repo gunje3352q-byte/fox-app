@@ -574,32 +574,6 @@
   </header>
 <!-- HOME -->
   <section id="panel-home" class="panel active">
-    <div class="tide-box">
-      <div class="tide-box-head">
-        <span class="tide-box-title">오늘의 물때</span>
-        <span class="tide-moon" id="tide-moon">🌙</span>
-      </div>
-      <div class="tide-box-date" id="tide-box-date">불러오는 중…</div>
-      <div class="home-tide">
-        <div class="home-tide-head">
-          <span class="home-tide-region" id="home-tide-region">물때표 불러오는 중…</span>
-          <span class="home-tide-next" id="home-tide-next"></span>
-        </div>
-        <div class="home-tide-grid" id="home-tide-list"></div>
-        <div class="home-tide-msg" id="home-tide-msg"></div>
-      </div>
-      <div class="tide-search">
-        <span>🔍</span>
-        <input type="text" id="home-sea-search" placeholder="바다 포인트를 검색해 보세요!" onkeydown="if(event.key==='Enter') homeSeaSearch()">
-        <button type="button" onclick="switchTab('sea')">+ 바다 전체</button>
-      </div>
-      <div class="fav-grid">
-        <button type="button" class="fav-card" onclick="goSea('gusan')"><span class="fav-pin">★</span><span>마산 구산면</span></button>
-        <button type="button" class="fav-card" onclick="goSea('geoje')"><span class="fav-pin">★</span><span>거제 능포</span></button>
-        <button type="button" class="fav-card" onclick="goSea('tongyeong')"><span class="fav-pin">★</span><span>통영 미륵도</span></button>
-        <button type="button" class="fav-card" onclick="goSea('kijang')"><span class="fav-pin">★</span><span>기장 대변항</span></button>
-      </div>
-    </div>
     <div class="home-grid">
       <button type="button" class="home-card" onclick="switchTab('sea')">
         <span class="hc-icon">🌊</span>
@@ -719,6 +693,32 @@
 
   <!-- SEA TAB -->
   <section id="panel-sea" class="panel">
+    <div class="tide-box">
+      <div class="tide-box-head">
+        <span class="tide-box-title">오늘의 물때</span>
+        <span class="tide-moon" id="tide-moon">🌙</span>
+      </div>
+      <div class="tide-box-date" id="tide-box-date">불러오는 중…</div>
+      <div class="home-tide">
+        <div class="home-tide-head">
+          <span class="home-tide-region" id="home-tide-region">물때표 불러오는 중…</span>
+          <span class="home-tide-next" id="home-tide-next"></span>
+        </div>
+        <div class="home-tide-grid" id="home-tide-list"></div>
+        <div class="home-tide-msg" id="home-tide-msg"></div>
+      </div>
+      <div class="tide-search">
+        <span>🔍</span>
+        <input type="text" id="home-sea-search" placeholder="바다 포인트를 검색해 보세요!" onkeydown="if(event.key==='Enter') homeSeaSearch()">
+        <button type="button" onclick="switchTab('sea')">+ 바다 전체</button>
+      </div>
+      <div class="fav-grid">
+        <button type="button" class="fav-card" onclick="goSea('gusan')"><span class="fav-pin">★</span><span>마산 구산면</span></button>
+        <button type="button" class="fav-card" onclick="goSea('geoje')"><span class="fav-pin">★</span><span>거제 능포</span></button>
+        <button type="button" class="fav-card" onclick="goSea('tongyeong')"><span class="fav-pin">★</span><span>통영 미륵도</span></button>
+        <button type="button" class="fav-card" onclick="goSea('kijang')"><span class="fav-pin">★</span><span>기장 대변항</span></button>
+      </div>
+    </div>
     <div class="search-bar">
       <input type="text" id="sea-search-input" class="search-input" placeholder="🔍 바다 검색 (예: 거제, 기장, 주문진)" onkeydown="if(event.key==='Enter') searchSeaLocation()">
       <button type="button" class="search-btn" onclick="searchSeaLocation()">검색</button>
