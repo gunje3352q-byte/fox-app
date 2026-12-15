@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>여우의 제주·바다</title>
+<title>여울이의 제주·바다</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
@@ -486,7 +486,7 @@
   .home-card .hc-icon { font-size: 30px; }
   .home-card .hc-title { font-size: 19px; font-weight: 800; color: var(--text); margin-top: 18px; }
   .home-card .hc-sub { font-size: 13.5px; color: var(--text-sub); margin-top: 3px; }
-  .home-wide { width: 100%; min-height: 0; flex-direction: row; align-items: center; gap: 14px; padding: 20px 18px; }
+  .home-wide { width: 100%; min-height: 0; flex-direction: row; align-items: center; gap: 14px; padding: 20px 18px; justify-content: flex-start; }
   .home-wide .hc-title { margin-top: 0; }
   .home-search { margin-top: 22px; border: 1.5px solid var(--border); border-radius: 20px; padding: 16px; background: #fff; }
   .home-search p { margin: 0 0 12px; color: var(--text-sub); font-size: 15.5px; }
@@ -508,9 +508,12 @@
 <div class="wrap">
   <header>
     <div class="brand" onclick="switchTab('home')" title="홈으로">
-      <img class="brand-icon" src="data:image/webp;base64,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" alt="여울이" style="width:72px;height:72px;border-radius:50%;object-fit:cover">
+      <video class="brand-icon" autoplay loop muted playsinline poster="yeouli-dance.webp" style="width:88px;height:88px;border-radius:50%;object-fit:cover;box-shadow:0 4px 16px rgba(0,0,0,0.1);">
+        <source src="yeouli-dance.mp4" type="video/mp4">
+        <img class="brand-icon" src="yeouli-dance.webp" alt="여울이" style="width:88px;height:88px;border-radius:50%;object-fit:cover;">
+      </video>
       <div>
-        <h1>여우의 제주·바다</h1>
+        <h1>여울이의 제주·바다</h1>
         <p class="sub">여울이님 어서오세요, 오늘 바다와 하늘을 확인해요</p>
       </div>
     </div>
@@ -532,6 +535,10 @@
     <button type="button" class="home-card home-wide" onclick="switchTab('news')">
       <span class="hc-icon">📰</span>
       <span><span class="hc-title">오늘 뉴스</span><div class="hc-sub">주요 소식 모아보기</div></span>
+    </button>
+    <button type="button" class="home-card home-wide" style="margin-top:12px;" onclick="switchTab('flight')">
+      <span class="hc-icon">✈️</span>
+      <span><span class="hc-title">부산 → 제주 항공권</span><div class="hc-sub">날짜별 가격 비교하기</div></span>
     </button>
   </section>
 
@@ -566,6 +573,84 @@
         <a class="news-link" href="https://news.kbs.co.kr" target="_blank" rel="noopener">KBS 뉴스<small>방송 뉴스</small></a>
         <a class="news-link" href="https://imnews.imbc.com" target="_blank" rel="noopener">MBC 뉴스<small>방송 뉴스</small></a>
         <a class="news-link" href="https://news.sbs.co.kr" target="_blank" rel="noopener">SBS 뉴스<small>방송 뉴스</small></a>
+      </div>
+    </article>
+  </section>
+
+  <!-- FLIGHT TAB -->
+  <section id="panel-flight" class="panel">
+    <article class="card">
+      <div class="card-head">
+        <h2 class="card-title">부산(김해) → 제주 날짜 비교</h2>
+        <span class="badge">PUS ↔ CJU</span>
+      </div>
+
+      <div class="pills">
+        <button type="button" class="pill active" data-pax="1-1" onclick="setPax('1-1')">어른 1 + 소아 1 (24개월↑)</button>
+        <button type="button" class="pill" data-pax="2-1" onclick="setPax('2-1')">어른 2 + 소아 1</button>
+      </div>
+
+      <div class="grid-2">
+        <label class="field">
+          <div class="field-label">가는 날</div>
+          <input id="dep" type="date" onchange="updateLinks()">
+        </label>
+        <label class="field">
+          <div class="field-label">오는 날</div>
+          <input id="ret" type="date" onchange="updateLinks()">
+        </label>
+      </div>
+
+      <div class="actions">
+        <a id="naver-btn" class="btn btn-primary" target="_blank" rel="noopener">네이버 항공권 최저가</a>
+        <a id="sky-btn" class="btn" target="_blank" rel="noopener">스카이스캐너 비교</a>
+      </div>
+      <p id="date-warn" class="row-sub" style="display:none;margin-top:8px;color:#dc2626;font-weight:700;"></p>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <h2 class="card-title">부산→제주 오전~낮 참고 운임</h2>
+        <span class="badge badge-orange" id="flight-badge">12/13 기준 · 참고용</span>
+      </div>
+      <div class="pills" style="margin-bottom:10px;">
+        <button type="button" class="pill active" data-air="all" onclick="setAir('all')">전체</button>
+        <button type="button" class="pill" data-air="에어부산" onclick="setAir('에어부산')">에어부산</button>
+        <button type="button" class="pill" data-air="진에어" onclick="setAir('진에어')">진에어</button>
+        <button type="button" class="pill" data-air="제주항공" onclick="setAir('제주항공')">제주항공</button>
+        <button type="button" class="pill" data-air="대한항공" onclick="setAir('대한항공')">대한항공</button>
+      </div>
+      <div class="list" id="flight-list"></div>
+      <p class="row-sub" id="flight-note" style="margin-top:8px;">* 12/13 오전~낮 특가 조사 기준(편도 1인). 오후편·실시간 잔여석/총액은 위 '네이버·스카이스캐너' 버튼에서 확인하세요.</p>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <h2 class="card-title">📅 빠른 날짜 선택</h2>
+        <span class="badge badge-green">원클릭</span>
+      </div>
+      <div class="list">
+        <div class="row">
+          <div>
+            <div class="row-title">다음 주말 (금~일, 2박 3일)</div>
+            <div class="row-sub" id="preset-1-sub">금~일 일정</div>
+          </div>
+          <button class="pill-btn" onclick="applyPreset(0)">날짜 넣기</button>
+        </div>
+        <div class="row">
+          <div>
+            <div class="row-title">그다음 주말 (금~일, 2박 3일)</div>
+            <div class="row-sub" id="preset-2-sub">금~일 일정</div>
+          </div>
+          <button class="pill-btn" onclick="applyPreset(1)">날짜 넣기</button>
+        </div>
+        <div class="row">
+          <div>
+            <div class="row-title">한 달 뒤 주말 (금~일, 2박 3일)</div>
+            <div class="row-sub" id="preset-3-sub">1월 일정</div>
+          </div>
+          <button class="pill-btn" onclick="applyPreset(3)">날짜 넣기</button>
+        </div>
       </div>
     </article>
   </section>
@@ -769,10 +854,49 @@
   };
 
 
+  let curPax = localStorage.getItem('fox_pwa_pax') || '1-1';
+  let curAir = 'all';
+  const TOMORROW_FLIGHTS = [
+    { dep: '06:30', arr: '07:30', air: '대한항공', seat: '특가석', price: 45800 },
+    { dep: '06:55', arr: '08:00', air: '에어부산', seat: '특가(수하물유료)', price: 32900 },
+    { dep: '07:15', arr: '08:15', air: '진에어', seat: '특가석', price: 37000 },
+    { dep: '07:30', arr: '08:30', air: '에어부산', seat: '특가(수하물유료)', price: 32900 },
+    { dep: '07:30', arr: '08:35', air: '진에어', seat: '특가석', price: 39300 },
+    { dep: '07:50', arr: '08:55', air: '에어부산', seat: '할인석', price: 46500 },
+    { dep: '08:10', arr: '09:15', air: '제주항공', seat: '특가석', price: 39700 },
+    { dep: '08:10', arr: '09:10', air: '대한항공', seat: '특가석', price: 57900 },
+    { dep: '09:00', arr: '10:10', air: '제주항공', seat: '할인석', price: 60400 },
+    { dep: '09:05', arr: '10:15', air: '에어부산', seat: '할인석', price: 86700 },
+    { dep: '10:25', arr: '11:25', air: '진에어', seat: '할인석', price: 63100 },
+    { dep: '11:10', arr: '12:15', air: '에어부산', seat: '할인석', price: 56000 },
+    { dep: '11:10', arr: '12:10', air: '대한항공', seat: '특가석', price: 62900 },
+    { dep: '12:30', arr: '13:30', air: '제주항공', seat: '특가석', price: 43100 },
+    { dep: '12:50', arr: '13:55', air: '에어부산', seat: '할인석', price: 42800 },
+    { dep: '13:20', arr: '14:20', air: '진에어', seat: '특가석', price: 43000 },
+    { dep: '13:55', arr: '15:00', air: '에어부산', seat: '할인석', price: 42800 }
+  ];
+
+  let curPax = localStorage.getItem('fox_pwa_pax') || '1-1';
   let curLoc = localStorage.getItem('fox_pwa_loc_v2') || 'gimhae';
   let curSeaLoc = localStorage.getItem('fox_pwa_sea_loc') || 'geoje';
   let customSeaLoc = null;
   let gpsCoords = null;
+
+
+  function setAir(air) {
+    curAir = air;
+    document.querySelectorAll('[data-air]').forEach(b => b.classList.toggle('active', b.dataset.air === air));
+    const list = curAir === 'all' ? TOMORROW_FLIGHTS : TOMORROW_FLIGHTS.filter(f => f.air === curAir);
+    document.getElementById('flight-list').innerHTML = list.map(f => `
+      <div class="row">
+        <div>
+          <div class="row-title">${f.dep} → ${f.arr} · ${f.air}</div>
+          <div class="row-sub">${f.seat}</div>
+        </div>
+        <div style="font-weight:800;font-size:15.5px;color:var(--blue);">${f.price.toLocaleString()}원~</div>
+      </div>
+    `).join('');
+  }
 
 
   function fmtDate(d) {
@@ -803,6 +927,69 @@
 
 
 
+
+
+  function setPax(val) {
+    curPax = val;
+    localStorage.setItem('fox_pwa_pax', val);
+    document.querySelectorAll('[data-pax]').forEach(b => b.classList.toggle('active', b.dataset.pax === val));
+    updateLinks();
+  }
+
+  function nextFriday(weeksAhead) {
+    const d = new Date();
+    d.setHours(0, 0, 0, 0);
+    let diff = (5 - d.getDay() + 7) % 7; // 5 = 금요일
+    if (diff === 0) diff = 7; // 오늘이 금요일이면 다음 주 금요일
+    d.setDate(d.getDate() + diff + weeksAhead * 7);
+    return d;
+  }
+
+  function applyPreset(weeksAhead) {
+    const fri = nextFriday(weeksAhead);
+    document.getElementById('dep').value = fmtDate(fri);
+    document.getElementById('ret').value = addDays(fri, 2);
+    updateLinks();
+    // 날짜가 바뀐 걸 바로 볼 수 있게 가는 날 칸으로 이동
+    document.getElementById('dep').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function updateLinks() {
+    const dep = document.getElementById('dep').value;
+    const ret = document.getElementById('ret').value;
+    if (!dep || !ret) return;
+    const today = fmtDate(new Date());
+    const warn = document.getElementById('date-warn');
+    let msg = '';
+    if (dep < today) msg = '가는 날이 과거 날짜예요. 오늘 이후로 골라주세요.';
+    else if (ret < dep) msg = '오는 날이 가는 날보다 앞이에요. 날짜를 다시 확인해 주세요.';
+    document.getElementById('ret').min = dep;
+    ['naver-btn', 'sky-btn'].forEach(id => {
+      const a = document.getElementById(id);
+      a.style.opacity = msg ? '0.4' : '';
+      a.style.pointerEvents = msg ? 'none' : '';
+      if (msg) a.removeAttribute('href');
+    });
+    warn.textContent = msg;
+    warn.style.display = msg ? '' : 'none';
+    if (msg) return;
+    localStorage.setItem('fox_pwa_dep', dep);
+    localStorage.setItem('fox_pwa_ret', ret);
+
+    const [adult, child] = curPax.split('-');
+    const dCompact = dep.replaceAll('-', '');
+    const rCompact = ret.replaceAll('-', '');
+    const dShort = dCompact.slice(2);
+    const rShort = rCompact.slice(2);
+
+    document.getElementById('naver-btn').href =
+      `https://flight.naver.com/flights/domestic/PUS-CJU-${dCompact}/CJU-PUS-${rCompact}?adult=${adult}&child=${child}&infant=0&fareType=YC`;
+
+    const childCnt = Number(child) || 0;
+    const childrenAges = childCnt > 0 ? '&childrenv2=' + Array(childCnt).fill('5').join('|') : '';
+    document.getElementById('sky-btn').href =
+      `https://www.skyscanner.co.kr/transport/flights/pus/cju/${dShort}/${rShort}/?adultsv2=${adult}${childrenAges}&cabinclass=economy&rtn=1`;
+  }
 
 
   function wmoEmoji(code) {
@@ -1344,6 +1531,38 @@
   }
 
   (function init() {
+    const now = new Date();
+    const depEl = document.getElementById('dep');
+    const retEl = document.getElementById('ret');
+    if (depEl && retEl) {
+      const todayStr = fmtDate(now);
+      depEl.min = todayStr;
+      retEl.min = todayStr;
+      const savedDep = localStorage.getItem('fox_pwa_dep');
+      const savedRet = localStorage.getItem('fox_pwa_ret');
+      depEl.value = (savedDep && savedDep >= todayStr) ? savedDep : fmtDate(nextFriday(0));
+      retEl.value = (savedRet && savedRet >= depEl.value) ? savedRet : addDays(new Date(depEl.value + 'T00:00:00'), 2);
+      const presetSub = (w) => {
+        const f = nextFriday(w);
+        return `${fmtDate(f)} (금) ~ ${addDays(f, 2)} (일)`;
+      };
+      const p1 = document.getElementById('preset-1-sub');
+      const p2 = document.getElementById('preset-2-sub');
+      const p3 = document.getElementById('preset-3-sub');
+      if (p1) p1.textContent = presetSub(0);
+      if (p2) p2.textContent = presetSub(1);
+      if (p3) p3.textContent = presetSub(3);
+      const dataAge = Math.floor((new Date(todayStr) - new Date('2026-12-13')) / 86400000);
+      if (dataAge > 0) {
+        const fBadge = document.getElementById('flight-badge');
+        const fNote = document.getElementById('flight-note');
+        if (fBadge) fBadge.textContent = `12/13 기준 · ${dataAge}일 전 조사 · 참고용`;
+        if (fNote) fNote.textContent = `* 12/13 오전~낮 특가 조사 기준(편도 1인)이라 지금 가격과 다를 수 있어요. 오후편·실시간 잔여석/총액은 위 '네이버·스카이스캐너' 버튼에서 확인하세요.`;
+      }
+      setPax(curPax);
+      setAir('all');
+    }
+
     setLoc(curLoc);
     setSeaLoc(curSeaLoc);
 
