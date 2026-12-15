@@ -1360,10 +1360,18 @@
           const W = Math.round(dayW * 7), H = 270, padL = 14, padR = 14, padT = 76, padB = 56;
           const vs = cpts.map(q => q.v);
           let vMin = Math.min(...vs), vMax = Math.max(...vs);
-          if (vMax - vMin < 0.2) { vMax += 0.1; vMin -= 0.1; }
-          // 세로 범위를 넓혀 곡선 높낮이가 과장돼 보이지 않게 완만하게 표시
-          const vPad = (vMax - vMin) * 0.25;
-          vMax += vPad; vMin -= vPad;
+          // 조수간만 차이에 맞춘 자동 스케일: 최소 세로 범위 200cm를 둬서
+          // 차이가 작을 때는 곡선이 늘어지게(완만하게), 차이가 클 때는 그만큼 높게 보이게 한다
+          const MIN_RANGE = 2.0; // 200cm
+          const dataRange = vMax - vMin;
+          if (dataRange < MIN_RANGE) {
+            const mid = (vMax + vMin) / 2;
+            vMax = mid + MIN_RANGE / 2;
+            vMin = mid - MIN_RANGE / 2;
+          } else {
+            const vPad = dataRange * 0.08;
+            vMax += vPad; vMin -= vPad;
+          }
           const X = t => padL + (t - dayStart) / (dayEnd - dayStart) * (W - padL - padR);
           const Y = v => padT + (vMax - v) / (vMax - vMin) * (H - padT - padB);
           const path = cpts.map((q, i) => `${i ? 'L' : 'M'}${X(q.t).toFixed(1)},${Y(q.v).toFixed(1)}`).join(' ');
