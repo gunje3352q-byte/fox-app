@@ -1364,13 +1364,14 @@
           let vMin = Math.min(...vs), vMax = Math.max(...vs);
           const dataRange = vMax - vMin;
           // 그래프 높이 자체를 조수간만 차이에 따라 조절:
-          // 차이 1m 이하면 낮게(약 180px) 늘어지게, 차이 6m 이상이면 높게(약 420px) 크게
+          // 차이 작아도 약 300px로 높낮이가 확 보이게, 차이 6m 이상이면 약 440px로 더 크게
           const heightRatio = Math.max(0, Math.min(1, (dataRange - 1.0) / (6.0 - 1.0)));
-          const H = Math.round(180 + heightRatio * (420 - 180));
-          const padT = H < 240 ? 64 : 76, padB = H < 240 ? 48 : 56;
-          // 세로 스케일: 최소 범위 300cm를 둬서 작은 차이는 완만하게,
+          const H = Math.round(300 + heightRatio * (440 - 300));
+          const padT = 82, padB = 78;
+          // 세로 스케일: 최소 범위 115cm만 둬서 작은 차이 지역도
+          // 만조·간조 높낮이가 확 차이 나게 오르내리고,
           // 큰 차이는 실제 범위대로 크게 보이게 한다
-          const MIN_RANGE = 3.0; // 300cm
+          const MIN_RANGE = 1.15; // 115cm
           if (dataRange < MIN_RANGE) {
             const mid = (vMax + vMin) / 2;
             vMax = mid + MIN_RANGE / 2;
@@ -1387,9 +1388,9 @@
           chartExtrema.forEach(e => {
             const x = X(e.when), y = Y(e.height);
             const col = e.kind === 'high' ? '#ef4444' : '#3b82f6';
-            const labelY = e.kind === 'high' ? Math.max(52, y - 28) : Math.min(H - 38, y + 26);
-            const timeY = e.kind === 'high' ? Math.max(72, y - 9) : Math.min(H - 18, y + 46);
-            const anchor = x < 80 ? 'start' : (x > W - 80 ? 'end' : 'middle');
+            const labelY = e.kind === 'high' ? Math.max(54, y - 30) : Math.min(H - 58, y + 28);
+            const timeY = e.kind === 'high' ? Math.max(74, y - 10) : Math.min(H - 38, y + 48);
+            const anchor = x < 55 ? 'start' : (x > W - 55 ? 'end' : 'middle');
             marks += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="${col}" stroke="#fff" stroke-width="3"/>`
               + `<text x="${x.toFixed(1)}" y="${labelY.toFixed(1)}" fill="${col}" font-size="17" font-weight="900" text-anchor="${anchor}">${cm(e.height)}</text>`
               + `<text x="${x.toFixed(1)}" y="${timeY.toFixed(1)}" fill="#f8fafc" font-size="15" font-weight="800" text-anchor="${anchor}">${e.kind === 'high' ? '만조' : '간조'} ${fmtTideTime(e.when)}</text>`;
@@ -1399,9 +1400,11 @@
             const t = new Date(dayStart.getTime() + hr * 3600000);
             const x = X(t);
             const isDay = hr % 24 === 0;
-            const lab = isDay ? `${t.getMonth() + 1}.${String(t.getDate()).padStart(2, '0')} (${'일월화수목금토'[t.getDay()]})` : String(hr % 24).padStart(2, '0') + '시';
+            const lab = isDay ? `${t.getMonth() + 1}.${String(t.getDate()).padStart(2, '0')}(${'일월화수목금토'[t.getDay()]})` : String(hr % 24).padStart(2, '0') + '시';
+            const dayAnchor = x > W - 80 ? 'end' : 'start';
+            const dayX = dayAnchor === 'end' ? x - 2 : x + 2;
             axis += `<line x1="${x.toFixed(1)}" y1="${padT - 10}" x2="${x.toFixed(1)}" y2="${H - padB + 8}" stroke="rgba(255,255,255,${isDay ? '.35' : '.12'})"/>`
-              + `<text x="${(isDay ? x + 4 : x).toFixed(1)}" y="${H - 12}" fill="${isDay ? '#fde68a' : '#cbd5e1'}" font-size="${isDay ? 16 : 14}" font-weight="${isDay ? 900 : 700}" text-anchor="${isDay ? 'start' : 'middle'}">${lab}</text>`;
+              + `<text x="${(isDay ? dayX : x).toFixed(1)}" y="${H - 12}" fill="${isDay ? '#fde68a' : '#cbd5e1'}" font-size="${isDay ? 14 : 13}" font-weight="${isDay ? 900 : 700}" text-anchor="${isDay ? dayAnchor : 'middle'}">${lab}</text>`;
           }
           const nowX = X(now);
           const badgeX = Math.max(50, Math.min(W - 50, nowX));
