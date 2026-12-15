@@ -481,7 +481,7 @@
   .sub { font-size: 14.5px; }
   header .pill-btn { position: absolute; right: 0; top: 0; }
   .home-greet { text-align: center; font-size: 15px; color: var(--text-sub); margin: 14px 0 22px; }
-  .home-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 12px; }
+  .home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
   .home-card { border: 0; background: var(--surface); border-radius: 20px; padding: 22px 18px; text-align: left; align-items: flex-start; cursor: pointer; font-family: inherit; min-height: 132px; display: flex; flex-direction: column; justify-content: space-between; }
   .home-card:active { transform: scale(.98); }
   .home-card .hc-icon { font-size: 30px; }
@@ -575,9 +575,13 @@
 <!-- HOME -->
   <section id="panel-home" class="panel active">
     <div class="home-grid">
+      <button type="button" class="home-card" onclick="switchTab('weather')">
+        <span class="hc-icon">⛅</span>
+        <span><span class="hc-title">날씨</span><div class="hc-sub">기온·미세먼지</div></span>
+      </button>
       <button type="button" class="home-card" onclick="switchTab('sea')">
         <span class="hc-icon">🌊</span>
-        <span><span class="hc-title">바다 물때</span><div class="hc-sub">만조·간조와 파고</div></span>
+        <span><span class="hc-title">바다날씨</span><div class="hc-sub">만조·간조와 파고</div></span>
       </button>
     </div>
     <button type="button" class="home-card" style="width:100%;" onclick="switchTab('news')">
