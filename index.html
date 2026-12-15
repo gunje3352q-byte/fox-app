@@ -536,10 +536,6 @@
       <span class="hc-icon">📰</span>
       <span><span class="hc-title">오늘 뉴스</span><div class="hc-sub">주요 소식 모아보기</div></span>
     </button>
-    <button type="button" class="home-card home-wide" style="margin-top:12px;" onclick="switchTab('flight')">
-      <span class="hc-icon">✈️</span>
-      <span><span class="hc-title">부산 → 제주 항공권</span><div class="hc-sub">날짜별 가격 비교하기</div></span>
-    </button>
   </section>
 
   <!-- NEWS TAB -->
@@ -573,84 +569,6 @@
         <a class="news-link" href="https://news.kbs.co.kr" target="_blank" rel="noopener">KBS 뉴스<small>방송 뉴스</small></a>
         <a class="news-link" href="https://imnews.imbc.com" target="_blank" rel="noopener">MBC 뉴스<small>방송 뉴스</small></a>
         <a class="news-link" href="https://news.sbs.co.kr" target="_blank" rel="noopener">SBS 뉴스<small>방송 뉴스</small></a>
-      </div>
-    </article>
-  </section>
-
-  <!-- FLIGHT TAB -->
-  <section id="panel-flight" class="panel">
-    <article class="card">
-      <div class="card-head">
-        <h2 class="card-title">부산(김해) → 제주 날짜 비교</h2>
-        <span class="badge">PUS ↔ CJU</span>
-      </div>
-
-      <div class="pills">
-        <button type="button" class="pill active" data-pax="1-1" onclick="setPax('1-1')">어른 1 + 소아 1 (24개월↑)</button>
-        <button type="button" class="pill" data-pax="2-1" onclick="setPax('2-1')">어른 2 + 소아 1</button>
-      </div>
-
-      <div class="grid-2">
-        <label class="field">
-          <div class="field-label">가는 날</div>
-          <input id="dep" type="date" onchange="updateLinks()">
-        </label>
-        <label class="field">
-          <div class="field-label">오는 날</div>
-          <input id="ret" type="date" onchange="updateLinks()">
-        </label>
-      </div>
-
-      <div class="actions">
-        <a id="naver-btn" class="btn btn-primary" target="_blank" rel="noopener">네이버 항공권 최저가</a>
-        <a id="sky-btn" class="btn" target="_blank" rel="noopener">스카이스캐너 비교</a>
-      </div>
-      <p id="date-warn" class="row-sub" style="display:none;margin-top:8px;color:#dc2626;font-weight:700;"></p>
-    </article>
-
-    <article class="card">
-      <div class="card-head">
-        <h2 class="card-title">부산→제주 오전~낮 참고 운임</h2>
-        <span class="badge badge-orange" id="flight-badge">12/13 기준 · 참고용</span>
-      </div>
-      <div class="pills" style="margin-bottom:10px;">
-        <button type="button" class="pill active" data-air="all" onclick="setAir('all')">전체</button>
-        <button type="button" class="pill" data-air="에어부산" onclick="setAir('에어부산')">에어부산</button>
-        <button type="button" class="pill" data-air="진에어" onclick="setAir('진에어')">진에어</button>
-        <button type="button" class="pill" data-air="제주항공" onclick="setAir('제주항공')">제주항공</button>
-        <button type="button" class="pill" data-air="대한항공" onclick="setAir('대한항공')">대한항공</button>
-      </div>
-      <div class="list" id="flight-list"></div>
-      <p class="row-sub" id="flight-note" style="margin-top:8px;">* 12/13 오전~낮 특가 조사 기준(편도 1인). 오후편·실시간 잔여석/총액은 위 '네이버·스카이스캐너' 버튼에서 확인하세요.</p>
-    </article>
-
-    <article class="card">
-      <div class="card-head">
-        <h2 class="card-title">📅 빠른 날짜 선택</h2>
-        <span class="badge badge-green">원클릭</span>
-      </div>
-      <div class="list">
-        <div class="row">
-          <div>
-            <div class="row-title">다음 주말 (금~일, 2박 3일)</div>
-            <div class="row-sub" id="preset-1-sub">금~일 일정</div>
-          </div>
-          <button class="pill-btn" onclick="applyPreset(0)">날짜 넣기</button>
-        </div>
-        <div class="row">
-          <div>
-            <div class="row-title">그다음 주말 (금~일, 2박 3일)</div>
-            <div class="row-sub" id="preset-2-sub">금~일 일정</div>
-          </div>
-          <button class="pill-btn" onclick="applyPreset(1)">날짜 넣기</button>
-        </div>
-        <div class="row">
-          <div>
-            <div class="row-title">한 달 뒤 주말 (금~일, 2박 3일)</div>
-            <div class="row-sub" id="preset-3-sub">1월 일정</div>
-          </div>
-          <button class="pill-btn" onclick="applyPreset(3)">날짜 넣기</button>
-        </div>
       </div>
     </article>
   </section>
