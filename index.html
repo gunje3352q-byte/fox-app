@@ -481,10 +481,10 @@
   header .pill-btn { position: absolute; right: 0; top: 0; }
   .home-greet { text-align: center; font-size: 15px; color: var(--text-sub); margin: 14px 0 22px; }
   .home-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 12px; }
-  .home-card { border: 0; background: var(--surface); border-radius: 20px; padding: 22px 18px; text-align: left; cursor: pointer; font-family: inherit; min-height: 132px; display: flex; flex-direction: column; justify-content: space-between; }
+  .home-card { border: 0; background: var(--surface); border-radius: 20px; padding: 22px 18px; text-align: left; align-items: flex-start; cursor: pointer; font-family: inherit; min-height: 132px; display: flex; flex-direction: column; justify-content: space-between; }
   .home-card:active { transform: scale(.98); }
   .home-card .hc-icon { font-size: 30px; }
-  .home-card .hc-title { font-size: 19px; font-weight: 800; color: var(--text); margin-top: 18px; }
+  .home-card .hc-title { display:block; font-size: 19px; font-weight: 800; color: var(--text); margin-top: 18px; text-align:left; }
   .home-card .hc-sub { font-size: 13.5px; color: var(--text-sub); margin-top: 3px; }
   .home-wide { width: 100%; min-height: 0; flex-direction: row; align-items: center; gap: 14px; padding: 20px 18px; }
   .home-wide .hc-title { margin-top: 0; }
@@ -522,7 +522,6 @@
   .home-tide-item .tide-time { font-size: 16px; }
   .home-tide-msg { font-size: 14px; opacity: .92; margin-top: 8px; }
   @media (max-width: 430px) { .home-tide-grid { grid-template-columns: repeat(2, 1fr); } }
-  .home-wide > span:last-child { display: flex; flex-direction: column; align-items: flex-start; }
   .news-item { display:block; text-decoration:none; padding:13px 2px; border-bottom:1px solid var(--border); }
   .news-item:last-child { border-bottom:0; }
   .news-title { font-size:16px; font-weight:700; color:var(--text); line-height:1.45; }
@@ -530,6 +529,34 @@
   .news-links { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
   .news-link { display:block; text-decoration:none; background:var(--surface); border-radius:16px; padding:16px; color:var(--text); font-weight:800; font-size:16px; }
   .news-link small { display:block; font-weight:500; color:var(--text-sub); font-size:12.5px; margin-top:3px; }
+
+  /* 바다 지역 상세 (어신 스타일) */
+  .sea-detail { background:#20242b; color:#f8fafc; border-radius:24px; padding:18px 14px; margin-top:12px; }
+  .sea-detail-head { text-align:center; }
+  .sea-detail-name { font-size:24px; font-weight:800; }
+  .sea-detail-date { font-size:17px; font-weight:700; margin-top:4px; }
+  .sea-detail-updated { font-size:13px; color:#aeb6c2; margin-top:2px; }
+  .sea-detail .summary-box { background:rgba(255,255,255,.08); color:#e5e7eb; margin:12px 0; }
+  .sea-table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:0 -4px; }
+  .sea-table { border-collapse:collapse; width:100%; min-width:2900px; font-size:15px; text-align:center; }
+  .sea-table th,.sea-table td { padding:8px 4px; white-space:nowrap; border-bottom:1px solid rgba(255,255,255,.07); }
+  .sea-table th { background:#11151c; font-size:16px; }
+  .sea-table td:first-child,.sea-table th:first-child { text-align:left; color:#cbd5e1; font-weight:700; padding-left:8px; position:sticky; left:0; background:#20242b; }
+  .sea-table th:first-child { background:#11151c; }
+  .sea-table .now-col { background:rgba(59,130,246,.28) !important; }
+  .wind-arrow { display:inline-block; font-size:18px; line-height:1; }
+  .sun-row { display:flex; justify-content:flex-end; gap:22px; font-size:17px; font-weight:700; padding:12px 4px 4px; }
+  .tide-detail-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding:14px 4px 6px; border-top:1px solid rgba(255,255,255,.1); margin-top:10px; }
+  .tide-mul { font-size:28px; font-weight:800; color:#fde68a; white-space:nowrap; }
+  .tide-mul small { font-size:15px; color:#e5e7eb; font-weight:600; }
+  .tide-extrema { text-align:right; font-size:17px; font-weight:700; line-height:1.55; max-height:300px; overflow-y:auto; padding-right:4px; } .tide-extrema .day-head { color:#fde68a; font-weight:900; margin-top:8px; }
+  .tide-extrema .cm-high { color:#f87171; font-weight:900; }
+  .tide-extrema .cm-low { color:#60a5fa; font-weight:900; }
+  .tide-extrema .delta { color:#cbd5e1; font-size:15px; }
+  .tide-chart-wrap { margin-top:8px; background:rgba(255,255,255,.04); border-radius:16px; padding:8px 2px 2px; overflow-x:auto; -webkit-overflow-scrolling:touch; } .tide-chart-inner { min-width:2520px; } .scroll-hint { font-size:13px; color:#aeb6c2; text-align:right; padding:2px 6px 6px; }
+  .tide-chart-wrap svg { width:100%; height:auto; display:block; }
+  .sea-detail .tide-note { color:#aeb6c2; }
+  .sea-detail .btn { margin-top:12px; }
 </style>
 </head>
 <body>
@@ -578,7 +605,7 @@
         <span><span class="hc-title">바다 물때</span><div class="hc-sub">만조·간조와 파고</div></span>
       </button>
     </div>
-    <button type="button" class="home-card home-wide" onclick="switchTab('news')">
+    <button type="button" class="home-card" style="width:100%;" onclick="switchTab('news')">
       <span class="hc-icon">📰</span>
       <span><span class="hc-title">오늘 뉴스</span><div class="hc-sub">주요 소식 모아보기</div></span>
     </button>
@@ -748,29 +775,30 @@
         </optgroup>
       </select>
     </div>
-    <article class="card">
-      <div class="card-head">
-        <h2 class="card-title" id="sea-loc-title">거제 능포 바다</h2>
-        <span class="badge badge-orange" id="sea-status">불러오는 중</span>
+    <article class="sea-detail">
+      <div class="sea-detail-head">
+        <div class="sea-detail-name">📍 <span id="sea-loc-title">거제 능포</span></div>
+        <div class="sea-detail-date" id="sea-date-line">날짜 불러오는 중…</div>
+        <div class="sea-detail-updated"><span id="sea-status">불러오는 중</span> · <span id="sea-updated"></span></div>
       </div>
       <div class="summary-box" id="sea-summary">바다 상태 불러오는 중...</div>
-      <div class="kpis kpis-2">
-        <div class="kpi"><div class="kpi-label">해수면 수온</div><div class="kpi-val" id="sea-temp">--°C</div></div>
-        <div class="kpi"><div class="kpi-label">현재 파고</div><div class="kpi-val" id="wave-height">--m</div></div>
-        <div class="kpi"><div class="kpi-label">바람</div><div class="kpi-val" id="sea-wind">--m/s</div></div>
-        <div class="kpi"><div class="kpi-label">기온</div><div class="kpi-val" id="sea-air-temp">--°</div></div>
+      <div class="scroll-hint">← 옆으로 넘기면 일주일치가 보여요 →</div><div class="sea-table-wrap" id="sea-table-wrap"><div id="sea-hourly-table"><p style="text-align:center;color:#aeb6c2;">시간대별 정보 불러오는 중…</p></div></div>
+      <div class="sun-row" id="sun-times"><span>🌅 일출 --:--</span><span>🌇 일몰 --:--</span></div>
+      <div class="tide-detail-head">
+        <div>
+          <div class="tide-mul" id="tide-mul">-물 <small>(8물때식)</small></div>
+          <div style="font-size:14px;color:#aeb6c2;" id="tide-title">오늘 물때</div>
+          <span class="badge" id="tide-status">불러오는 중</span>
+        </div>
+        <div class="tide-extrema" id="tide-extrema-list"></div>
       </div>
-      <a id="badatime-btn" class="btn btn-full" href="https://www.badatime.com/" target="_blank" rel="noopener">🌊 바다타임에서 물때표 검색하기</a>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2 class="card-title" id="tide-title">오늘 물때</h2><span class="badge" id="tide-status">불러오는 중</span></div>
       <div class="summary-box" id="tide-summary" style="margin-bottom:10px;">만조·간조 시간을 계산하는 중...</div>
-      <div class="tide-grid" id="tide-list"></div>
-      <p class="tide-note">예측 해수면 높이(평균해면 기준)로 계산한 참고용이에요. 공식 물때표의 조위 수치와 기준이 달라 숫자는 다를 수 있고, 시각도 몇십 분 차이 날 수 있어요. 정확한 물때는 위 바다타임 버튼에서 확인하세요.</p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2 class="card-title">시간대별 파고 · 바람</h2><span class="badge badge-green">2시간 간격</span></div>
-      <div class="hourly-scroll" id="sea-hourly-list"><div class="hour-item"><div class="hour-time">불러오는 중</div></div></div>
+      <div class="scroll-hint">← 옆으로 넘기면 일주일 물때가 보여요 →</div><div class="tide-chart-wrap" id="tide-chart"></div>
+      <div class="tide-grid" id="tide-list" style="display:none;"></div>
+      <p class="tide-note">예측 해수면 높이(평균해면 기준)로 계산한 참고용이에요. 공식 물때표의 조위 수치와 기준이 달라 숫자는 다를 수 있고, 시각도 몇십 분 차이 날 수 있어요.</p>
+      <a id="badatime-btn" class="btn btn-full" href="https://www.badatime.com/" target="_blank" rel="noopener">🌊 바다타임에서 물때표 검색하기</a>
+      <!-- 기존 KPI id 유지(숨김) -->
+      <div style="display:none;"><span id="sea-temp"></span><span id="wave-height"></span><span id="sea-wind"></span><span id="sea-air-temp"></span><div id="sea-hourly-list"></div></div>
     </article>
   </section>
 
@@ -1197,7 +1225,7 @@
     summaryEl.textContent = '만조·간조 시간을 계산하는 중...';
     listEl.innerHTML = '';
     try {
-      const url = `https://marine-api.open-meteo.com/v1/marine?latitude=${loc.lat}&longitude=${loc.lon}&hourly=sea_level_height_msl&timezone=Asia/Seoul&past_days=1&forecast_days=2`;
+      const url = `https://marine-api.open-meteo.com/v1/marine?latitude=${loc.lat}&longitude=${loc.lon}&hourly=sea_level_height_msl&timezone=Asia/Seoul&past_days=1&forecast_days=8`;
       const res = await fetch(url).then(r => { if (!r.ok) throw new Error('tide fetch'); return r.json(); });
       if (seq !== tideReqSeq) return;
       const times = res && res.hourly ? res.hourly.time : null;
@@ -1270,6 +1298,70 @@
           <div class="tide-height">${cm(e.height)}</div>
         </div>`).join('');
       statusEl.textContent = '예측 참고용';
+      // 상세 화면: 물때 표기 + 만조/간조 목록(증감 포함)
+      const lunar = lunarToday();
+      const mulEl = document.getElementById('tide-mul');
+      if (mulEl && lunar) mulEl.innerHTML = `${moonEmoji(lunar.day)} ${mulTtae(lunar.day, false)} <small>(8물때식)</small>`;
+      const extEl = document.getElementById('tide-extrema-list');
+      if (extEl) {
+        const weekExtrema = extrema.filter(e => e.when >= new Date(now.getFullYear(), now.getMonth(), now.getDate()) && e.when < new Date(now.getFullYear(), now.getMonth(), now.getDate() + 7));
+        let lastDay = '';
+        extEl.innerHTML = weekExtrema.map(e => {
+          const dayKey = fmtDate(e.when);
+          const head = dayKey !== lastDay ? `<div class="day-head">${e.when.getMonth() + 1}.${String(e.when.getDate()).padStart(2, '0')} (${'일월화수목금토'[e.when.getDay()]})</div>` : '';
+          lastDay = dayKey;
+          const idx = extrema.indexOf(e);
+          const prevE = idx > 0 ? extrema[idx - 1] : null;
+          const delta = prevE ? Math.round((e.height - prevE.height) * 100) : null;
+          const dTxt = delta != null ? ` <span class="delta">(${delta >= 0 ? '+' : ''}${delta})</span>` : '';
+          return head + `<div>${e.kind === 'high' ? '▲ 만조' : '▼ 간조'} ${fmtTideTime(e.when)}${dTxt} <span class="${e.kind === 'high' ? 'cm-high' : 'cm-low'}">${cm(e.height)}</span></div>`;
+        }).join('');
+      }
+      // 조위 곡선 그래프 (오늘 0시 ~ 내일 24시, 옆으로 스크롤)
+      const chartEl = document.getElementById('tide-chart');
+      if (chartEl) {
+        const dayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const dayEnd = new Date(dayStart.getTime() + 7 * 24 * 3600000);
+        const cpts = sm.filter(q => q.t >= dayStart && q.t <= dayEnd);
+        if (cpts.length > 2) {
+          const W = 2520, H = 300, padL = 18, padR = 18, padT = 64, padB = 58;
+          const vs = cpts.map(q => q.v);
+          let vMin = Math.min(...vs), vMax = Math.max(...vs);
+          if (vMax - vMin < 0.2) { vMax += 0.1; vMin -= 0.1; }
+          const X = t => padL + (t - dayStart) / (dayEnd - dayStart) * (W - padL - padR);
+          const Y = v => padT + (vMax - v) / (vMax - vMin) * (H - padT - padB);
+          const path = cpts.map((q, i) => `${i ? 'L' : 'M'}${X(q.t).toFixed(1)},${Y(q.v).toFixed(1)}`).join(' ');
+          const chartExtrema = extrema.filter(e => e.when >= dayStart && e.when <= dayEnd);
+          let marks = '';
+          chartExtrema.forEach(e => {
+            const x = X(e.when), y = Y(e.height);
+            const col = e.kind === 'high' ? '#ef4444' : '#3b82f6';
+            const labelY = e.kind === 'high' ? y - 34 : y + 30;
+            const timeY = e.kind === 'high' ? y - 14 : y + 52;
+            const anchor = x < 80 ? 'start' : (x > W - 80 ? 'end' : 'middle');
+            marks += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="${col}" stroke="#fff" stroke-width="3"/>`
+              + `<text x="${x.toFixed(1)}" y="${labelY.toFixed(1)}" fill="${col}" font-size="21" font-weight="900" text-anchor="${anchor}">${cm(e.height)}</text>`
+              + `<text x="${x.toFixed(1)}" y="${timeY.toFixed(1)}" fill="#f8fafc" font-size="19" font-weight="800" text-anchor="${anchor}">${e.kind === 'high' ? '만조' : '간조'} ${fmtTideTime(e.when)}</text>`;
+          });
+          let axis = '';
+          for (let hr = 0; hr <= 7 * 24; hr += 6) {
+            const t = new Date(dayStart.getTime() + hr * 3600000);
+            const x = X(t);
+            const isDay = hr % 24 === 0;
+            const lab = isDay ? `${t.getMonth() + 1}.${String(t.getDate()).padStart(2, '0')} (${'일월화수목금토'[t.getDay()]})` : String(hr % 24).padStart(2, '0') + '시';
+            axis += `<line x1="${x.toFixed(1)}" y1="${padT - 10}" x2="${x.toFixed(1)}" y2="${H - padB + 8}" stroke="rgba(255,255,255,${isDay ? '.35' : '.12'})"/>`
+              + `<text x="${x.toFixed(1)}" y="${H - 12}" fill="${isDay ? '#fde68a' : '#cbd5e1'}" font-size="${isDay ? 18 : 15}" font-weight="${isDay ? 900 : 700}" text-anchor="middle">${lab}</text>`;
+          }
+          const nowX = X(now);
+          const nowMark = `<line x1="${nowX.toFixed(1)}" y1="34" x2="${nowX.toFixed(1)}" y2="${H - padB + 8}" stroke="#38bdf8" stroke-width="3"/>`
+            + `<rect x="${(nowX - 52).toFixed(1)}" y="2" width="104" height="30" rx="15" fill="#0284c7"/>`
+            + `<text x="${nowX.toFixed(1)}" y="24" fill="#fff" font-size="17" font-weight="900" text-anchor="middle">지금 ${fmtTideTime(now)}</text>`;
+          chartEl.innerHTML = `<div class="tide-chart-inner"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="조위 곡선 그래프">${axis}<path d="${path}" fill="none" stroke="#e5e7eb" stroke-width="3.5" stroke-linejoin="round"/>${marks}${nowMark}</svg></div>`;
+          // 현재 시간이 보이도록 스크롤 위치 맞춤
+          const wrapW = chartEl.clientWidth || 360;
+          chartEl.scrollLeft = Math.max(0, nowX - wrapW / 2);
+        }
+      }
       if (homeListEl) {
         homeListEl.innerHTML = todays.map(e => `
         <div class="home-tide-item${next && e.when.getTime() === next.when.getTime() ? ' next' : ''}">
@@ -1289,6 +1381,8 @@
       statusEl.textContent = '정보 없음';
       summaryEl.textContent = '이 지역 물때를 불러오지 못했어요. 위 바다타임 버튼에서 확인해 주세요.';
       listEl.innerHTML = '';
+      const chartEl2 = document.getElementById('tide-chart'); if (chartEl2) chartEl2.innerHTML = '<p style="text-align:center;color:#aeb6c2;padding:16px;">조위 그래프를 불러오지 못했어요.</p>';
+      const extEl2 = document.getElementById('tide-extrema-list'); if (extEl2) extEl2.innerHTML = '';
       const homeMsgEl2 = document.getElementById('home-tide-msg');
       const homeListEl2 = document.getElementById('home-tide-list');
       const homeNextEl2 = document.getElementById('home-tide-next');
@@ -1301,12 +1395,19 @@
   async function loadSea() {
     const loc = (curSeaLoc === 'custom-sea' && customSeaLoc) ? customSeaLoc
       : (LOCS[curSeaLoc] && LOCS[curSeaLoc].marine ? LOCS[curSeaLoc] : LOCS.geoje);
-    document.getElementById('sea-loc-title').textContent = `${loc.name} 바다`;
+    document.getElementById('sea-loc-title').textContent = loc.name;
     document.getElementById('sea-status').textContent = '갱신 중...';
+    const now0 = new Date();
+    const lunar0 = lunarToday();
+    const dateLineEl = document.getElementById('sea-date-line');
+    if (dateLineEl) {
+      dateLineEl.textContent = `${now0.getMonth() + 1}.${String(now0.getDate()).padStart(2, '0')} ${'일월화수목금토'[now0.getDay()]}요일`
+        + (lunar0 ? `  (음 ${lunar0.month}.${String(lunar0.day).padStart(2, '0')})` : '');
+    }
     loadTide(loc);
     try {
-      const mUrl = `https://marine-api.open-meteo.com/v1/marine?latitude=${loc.lat}&longitude=${loc.lon}&current=wave_height,sea_surface_temperature,wave_period&hourly=wave_height&timezone=Asia/Seoul&forecast_days=2`;
-      const wUrl = `https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}&current=temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m&hourly=temperature_2m,wind_speed_10m&timezone=Asia/Seoul&forecast_days=2`;
+      const mUrl = `https://marine-api.open-meteo.com/v1/marine?latitude=${loc.lat}&longitude=${loc.lon}&current=wave_height,sea_surface_temperature,wave_period&hourly=wave_height,sea_surface_temperature&timezone=Asia/Seoul&forecast_days=7`;
+      const wUrl = `https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}&current=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m&hourly=temperature_2m,precipitation,weather_code,wind_speed_10m,wind_direction_10m&daily=sunrise,sunset&timezone=Asia/Seoul&forecast_days=7`;
       const [mRes, wRes] = await Promise.all([
         fetch(mUrl).then(r => r.json()).catch(() => null),
         fetch(wUrl).then(r => r.json()).catch(() => null)
@@ -1324,26 +1425,68 @@
         : (wh >= 1.0 ? `🌊 파도 높음(${wh.toFixed(1)}m) · 조심하세요` : (wh >= 0.5 ? `🌊 파도 보통(${wh.toFixed(1)}m)` : `🌊 바다 잔잔(${wh.toFixed(1)}m)`));
       const windTip = windMs == null ? '' : ` · 바람 ${windMs.toFixed(1)}m/s${gustMs != null ? ` (돌풍 ${gustMs.toFixed(1)}m/s)` : ''}`;
       document.getElementById('sea-summary').textContent = waveTip + windTip;
-      const waveMap = {};
+      // 일출/일몰 (오늘)
+      const sunEl = document.getElementById('sun-times');
+      if (sunEl && wRes && wRes.daily && wRes.daily.sunrise && wRes.daily.sunrise[0]) {
+        sunEl.innerHTML = `<span>🌅 일출 ${wRes.daily.sunrise[0].slice(11, 16)}</span><span>🌇 일몰 ${wRes.daily.sunset[0].slice(11, 16)}</span>`;
+      }
+      // 시간대별 표 (오늘부터 7일, 3시간 간격, 옆으로 스크롤)
+      const waveMap = {}, sstMap = {};
       if (mRes && mRes.hourly && mRes.hourly.time) {
-        mRes.hourly.time.forEach((mt, mi) => { waveMap[mt.slice(0, 13)] = mRes.hourly.wave_height?.[mi]; });
+        mRes.hourly.time.forEach((mt, mi) => {
+          waveMap[mt.slice(0, 13)] = mRes.hourly.wave_height ? mRes.hourly.wave_height[mi] : null;
+          sstMap[mt.slice(0, 13)] = mRes.hourly.sea_surface_temperature ? mRes.hourly.sea_surface_temperature[mi] : null;
+        });
       }
-      const items = [];
-      if (wRes && wRes.hourly && wRes.hourly.time) {
-        const nowIso = (wc.time || wRes.hourly.time[0]).slice(0, 13);
-        let startIdx = wRes.hourly.time.findIndex(t => t.slice(0, 13) >= nowIso);
-        if (startIdx < 0) startIdx = 0;
-        for (let step = 0; step <= 24; step += 2) {
-          const i = startIdx + step;
-          if (i >= wRes.hourly.time.length) break;
-          const t = wRes.hourly.time[i];
-          const wv = waveMap[t.slice(0, 13)];
-          const ws = wRes.hourly.wind_speed_10m[i] != null ? (wRes.hourly.wind_speed_10m[i] / 3.6).toFixed(1) : '-';
-          items.push(`<div class="hour-item"><div class="hour-time">${step === 0 ? '지금' : t.slice(11, 13) + '시'}</div><div class="hour-temp">${wv != null ? '🌊' + wv.toFixed(1) + 'm' : '-'}</div><div class="hour-sub">바람 ${ws}m/s</div><div class="hour-sub">${Math.round(wRes.hourly.temperature_2m[i])}°</div></div>`);
-        }
+      const tableEl = document.getElementById('sea-hourly-table');
+      if (tableEl && wRes && wRes.hourly && wRes.hourly.time) {
+        const H = wRes.hourly;
+        const now = new Date();
+        const todayStr = fmtDate(now);
+        const cols = [];
+        H.time.forEach((t, i) => {
+          const hr = Number(t.slice(11, 13));
+          if (hr % 3 === 0 && t.slice(0, 10) >= todayStr) cols.push(i);
+        });
+        const nowKey = `${todayStr}T${String(Math.floor(now.getHours() / 3) * 3).padStart(2, '0')}`;
+        const cell = (i, txt) => `<td class="${H.time[i].slice(0, 13) === nowKey ? 'now-col' : ''}">${txt}</td>`;
+        // 날짜 머리행 (날짜가 바뀌는 지점 표시)
+        let dateRow = '<tr><th>날짜</th>', runDay = null, runLen = 0;
+        const runs = [];
+        cols.forEach(i => {
+          const d = H.time[i].slice(0, 10);
+          if (d === runDay) runLen++;
+          else { if (runDay) runs.push([runDay, runLen]); runDay = d; runLen = 1; }
+        });
+        if (runDay) runs.push([runDay, runLen]);
+        runs.forEach(([d, len]) => {
+          const dd = new Date(d + 'T00:00:00+09:00');
+          const lab = d === todayStr ? `오늘 ${dd.getMonth() + 1}.${String(dd.getDate()).padStart(2, '0')}` : `${dd.getMonth() + 1}.${String(dd.getDate()).padStart(2, '0')} (${'일월화수목금토'[dd.getDay()]})`;
+          dateRow += `<th colspan="${len}" style="color:#fde68a;">${lab}</th>`;
+        });
+        dateRow += '</tr>';
+        const row = (label, fn) => `<tr><td>${label}</td>${cols.map(i => cell(i, fn(i))).join('')}</tr>`;
+        tableEl.innerHTML = `<table class="sea-table">${dateRow}`
+          + `<tr><th>시간</th>${cols.map(i => `<th class="${H.time[i].slice(0, 13) === nowKey ? 'now-col' : ''}">${H.time[i].slice(11, 13)}</th>`).join('')}</tr>`
+          + row('날씨', i => `<span style="font-size:20px;">${wmoEmoji(H.weather_code[i])}</span>`)
+          + row('기온', i => H.temperature_2m[i] != null ? `${Math.round(H.temperature_2m[i])}°` : '-')
+          + row('강수', i => H.precipitation[i] != null ? `${H.precipitation[i]}mm` : '-')
+          + row('풍속', i => H.wind_speed_10m[i] != null ? `${(H.wind_speed_10m[i] / 3.6).toFixed(0)}m/s` : '-')
+          + row('풍향', i => H.wind_direction_10m[i] != null ? `<span class="wind-arrow" style="transform:rotate(${(H.wind_direction_10m[i] + 180) % 360}deg);">▲</span>` : '-')
+          + row('파고', i => { const v = waveMap[H.time[i].slice(0, 13)]; return v != null ? `${v.toFixed(1)}m` : '-'; })
+          + row('수온', i => { const v = sstMap[H.time[i].slice(0, 13)]; return v != null ? `${v.toFixed(1)}°` : '-'; })
+          + `</table>`;
+        // 현재 시간 열이 보이도록 스크롤
+        const wrap = document.getElementById('sea-table-wrap');
+        const nowIdx = cols.findIndex(i => H.time[i].slice(0, 13) === nowKey);
+        if (wrap && nowIdx > 0) wrap.scrollLeft = Math.max(0, nowIdx * 52 - 60);
+      } else if (tableEl) {
+        tableEl.innerHTML = '<p style="text-align:center;color:#aeb6c2;">시간대별 정보를 불러오지 못했어요.</p>';
       }
-      document.getElementById('sea-hourly-list').innerHTML = items.length ? items.join('') : '<div class="hour-item"><div class="hour-time">정보 없음</div></div>';
+      const now2 = new Date();
       document.getElementById('sea-status').textContent = '실시간';
+      const updEl = document.getElementById('sea-updated');
+      if (updEl) updEl.textContent = `${String(now2.getHours()).padStart(2, '0')}:${String(now2.getMinutes()).padStart(2, '0')} 갱신됨`;
     } catch (e) {
       document.getElementById('sea-status').textContent = '오류';
     }
